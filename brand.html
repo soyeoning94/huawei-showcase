@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鸿蒙理念与 AI 营销物料馆 - 华为手机 HUAWEI</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="brand">
+  <header class="site-header header-light">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="index.html" aria-label="华为手机首页">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M14 4C12 9 11 14 14 21C17 14 16 9 14 4Z" fill="#C7000B"/>
+          <path d="M6 8C8.5 12 10.5 16 13 21C9 17 5.5 13 6 8Z" fill="#C7000B" opacity=".88"/>
+          <path d="M22 8C19.5 12 17.5 16 15 21C19 17 22.5 13 22 8Z" fill="#C7000B" opacity=".88"/>
+          <path d="M3 15C6.5 17 9.5 19 12.5 22C8 21 4.5 19 3 15Z" fill="#C7000B" opacity=".72"/>
+          <path d="M25 15C21.5 17 18.5 19 15.5 22C20 21 23.5 19 25 15Z" fill="#C7000B" opacity=".72"/>
+        </svg>
+        <span class="brand-cn">华为手机</span>
+        <span style="opacity:.52;font-size:12px;">HUAWEI</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle">菜单</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">首页</a>
+        <a href="models.html">旗舰机型</a>
+        <a href="brand.html" class="active">鸿蒙与AI物料</a>
+        <a href="booking.html" class="nav-cta">预约品鉴</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>品牌理念与 AI 社媒物料馆</h1>
+      <p>聚焦「极致科技，致敬非凡」，集中呈现小艺 3D 视觉 IP 资产与微博、小红书、抖音三平台营销文案。</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:56px;">
+    <div class="container">
+      <div class="editorial-split" style="margin-bottom:64px;">
+        <div class="editorial-media">
+          <img src="assets/images/brand_ip_xiaoyi.png" alt="小艺 AI 品牌 IP 形象">
+        </div>
+        <div>
+          <span class="editorial-label">BRAND PHILOSOPHY · 技术底座</span>
+          <h2>自研创新与鸿蒙万物互联</h2>
+          <p>
+            华为终端坚持以底层硬科技驱动高端美学体验：从 XMAGE 红枫原色影像、超聚光伸缩镜头与天工三折叠铰链，到北斗/天通双卫星通信与 HarmonyOS NEXT 原生鸿蒙生态，持续拓宽移动终端的体验边界。
+          </p>
+          <p style="margin-bottom:0;">
+            在本课程项目中，团队围绕「品牌洞察 → 竞品剖析 → 社媒种草 → 官网体验预约」打造全链路数字营销闭环，统一由 <code>data/phones.json</code> 驱动内容与数据呈现。
+          </p>
+        </div>
+      </div>
+
+      <div class="copy-panel">
+        <div class="section-head" style="margin-bottom:20px;">
+          <div>
+            <h2>AI 生成三平台社媒文案库</h2>
+            <p>点击切换平台标签浏览完整推文与口播分镜脚本</p>
+          </div>
+          <div class="underline-tabs light-tabs" id="copyTabs" style="margin-bottom:0;"></div>
+        </div>
+        <span class="editorial-label" id="copyTag" style="margin-top:16px;"></span>
+        <h3 id="copyTitle" style="font-size:22px;font-weight:500;"></h3>
+        <pre class="copy-pre" id="copyContent"></pre>
+        <button class="btn btn-dark" id="copyActionBtn">复制当前文案</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>华为手机 HUAWEI</strong> · 品牌理念与 AI 营销物料馆</div>
+      <div><a href="index.html">返回首页</a> ｜ <a href="booking.html">预约品鉴</a></div>
+    </div>
+  </footer>
+
+  <script src="data/phones-fallback.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

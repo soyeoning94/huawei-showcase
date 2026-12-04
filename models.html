@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>旗舰机型与参数对比 - 华为手机 HUAWEI</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="models">
+  <header class="site-header header-light">
+    <div class="container nav-inner">
+      <a class="brand-logo" href="index.html" aria-label="华为手机首页">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M14 4C12 9 11 14 14 21C17 14 16 9 14 4Z" fill="#C7000B"/>
+          <path d="M6 8C8.5 12 10.5 16 13 21C9 17 5.5 13 6 8Z" fill="#C7000B" opacity=".88"/>
+          <path d="M22 8C19.5 12 17.5 16 15 21C19 17 22.5 13 22 8Z" fill="#C7000B" opacity=".88"/>
+          <path d="M3 15C6.5 17 9.5 19 12.5 22C8 21 4.5 19 3 15Z" fill="#C7000B" opacity=".72"/>
+          <path d="M25 15C21.5 17 18.5 19 15.5 22C20 21 23.5 19 25 15Z" fill="#C7000B" opacity=".72"/>
+        </svg>
+        <span class="brand-cn">华为手机</span>
+        <span style="opacity:.52;font-size:12px;">HUAWEI</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle">菜单</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">首页</a>
+        <a href="models.html" class="active">旗舰机型</a>
+        <a href="brand.html">鸿蒙与AI物料</a>
+        <a href="booking.html" class="nav-cta">预约品鉴</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>全系旗舰矩阵与参数对比</h1>
+      <p>支持按产品形态、价格档位与关键词实时筛选，快速横向比对影像、快充与卫星通信规格。</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:44px;">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-clusters">
+          <div class="filter-group" id="formFilters">
+            <span class="filter-label">形态</span>
+            <button class="chip-btn active" data-val="全部">全部</button>
+            <button class="chip-btn" data-val="直板旗舰">直板旗舰</button>
+            <button class="chip-btn" data-val="折叠屏">折叠屏</button>
+            <button class="chip-btn" data-val="潮流人像">潮流人像</button>
+          </div>
+          <div class="filter-group" id="tierFilters">
+            <span class="filter-label">价位</span>
+            <button class="chip-btn active" data-val="全部">全部</button>
+            <button class="chip-btn" data-val="5000元以下">5000元以下</button>
+            <button class="chip-btn" data-val="5000-10000元">5000-10000元</button>
+            <button class="chip-btn" data-val="万元以上">万元以上</button>
+          </div>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="search-input" id="searchInput" type="search" placeholder="搜索机型、影像或使用场景...">
+        </div>
+      </div>
+
+      <div class="cards-grid" id="modelsGrid" style="margin-bottom:72px;"></div>
+
+      <h2 style="font-size:24px;font-weight:400;margin-bottom:18px;">四款主力机型横向对比</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>机型</th>
+              <th>参考起售价</th>
+              <th>形态分类</th>
+              <th>屏幕规格</th>
+              <th>核心影像</th>
+              <th>续航与快充</th>
+              <th>卫星通信</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>华为手机 HUAWEI</strong> · 旗舰机型中心</div>
+      <div><a href="index.html">返回首页</a> ｜ <a href="booking.html">预约品鉴</a></div>
+    </div>
+  </footer>
+
+  <script src="data/phones-fallback.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
