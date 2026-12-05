@@ -98,21 +98,17 @@ function playAuto(video) {
   video.readyState >= 2 ? go() : (video.addEventListener("canplay", go, { once: true }), go());
 }
 
-function renderLineupCard(p) {
+function renderJewelCard(p) {
   return `
-    <article class="lineup-card">
-      <div class="lineup-img"><img src="${ASSET_BASE + p.image}" alt="${p.name}" loading="lazy"></div>
-      <div class="lineup-series">${p.series} · ${p.formFactor}</div>
-      <h3>${p.name.replace("HUAWEI ", "")}</h3>
-      <div class="lineup-price">${p.priceText}</div>
-      <div class="lineup-specs">
-        <div><strong>屏幕：</strong>${p.screen}</div>
-        <div><strong>影像：</strong>${p.camera}</div>
-        <div><strong>快充：</strong>${p.battery}</div>
-      </div>
-      <div class="lineup-actions">
-        <a class="btn-b btn-b-primary" href="detail.html?id=${p.id}">进一步了解</a>
-        <a class="btn-b btn-b-ghost" href="booking.html?model=${p.id}">预约品鉴</a>
+    <article class="ou-jewel-card">
+      <div class="ou-jewel-img"><img src="${ASSET_BASE + p.image}" alt="${p.name}" loading="lazy"></div>
+      <div class="ou-eyebrow" style="margin-bottom:6px;">${p.series} · ${p.formFactor}</div>
+      <h3>${p.name}</h3>
+      <div class="ou-jewel-price">${p.priceText}</div>
+      <div class="ou-jewel-meta">${p.screen} · ${p.camera} · ${p.battery}</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;">
+        <a class="ou-btn ou-btn-stone" href="detail.html?id=${p.id}">细品参数</a>
+        <a class="ou-btn ou-btn-outline" href="booking.html?model=${p.id}">预约品鉴</a>
       </div>
     </article>`;
 }
@@ -123,8 +119,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   const page = document.body.dataset.page;
 
   if (page === "home") {
-    document.getElementById("lineupGrid").innerHTML = data.phones.map(renderLineupCard).join("");
-    const seg = document.getElementById("videoTabs");
+    document.getElementById("jewelGrid").innerHTML = data.phones.map(renderJewelCard).join("");
+    document.getElementById("clippingsGrid").innerHTML = Object.entries(data.socialCopy)
+      .map(([k, it]) => `
+        <article class="ou-clipping">
+          <div>
+            <div class="ou-eyebrow" style="margin-bottom:4px;">${it.platform}</div>
+            <h3>${it.title}</h3>
+            <p>${it.content.slice(0, 110)}...</p>
+          </div>
+          <div style="margin-top:20px;"><a class="ou-btn ou-btn-outline" style="padding:8px 18px;font-size:13px;" href="brand.html">阅读全文 →</a></div>
+        </article>`)
+      .join("");
+
+    const tabs = document.getElementById("videoTabs");
     const player = document.getElementById("mainVideo");
     enhanceCinemaPlayer(document.getElementById("homeVideoPlayer"), player);
     const setVid = (v, auto) => {
@@ -134,12 +142,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       player.load();
       document.getElementById("videoTitle").textContent = v.title;
       document.getElementById("videoDesc").textContent = v.description;
-      seg.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.vid === v.id));
+      tabs.querySelectorAll(".ou-pill-tab").forEach((b) => b.classList.toggle("active", b.dataset.vid === v.id));
       if (auto) playAuto(player);
     };
-    seg.innerHTML = data.videos.map((v, i) => `<button class="seg-btn ${i === 0 ? "active" : ""}" data-vid="${v.id}">${v.tabLabel}</button>`).join("");
-    seg.onclick = (e) => {
-      const b = e.target.closest(".seg-btn");
+    tabs.innerHTML = data.videos.map((v, i) => `<button class="ou-pill-tab ${i === 0 ? "active" : ""}" data-vid="${v.id}">${v.tabLabel}</button>`).join("");
+    tabs.onclick = (e) => {
+      const b = e.target.closest(".ou-pill-tab");
       const target = b && data.videos.find((v) => v.id === b.dataset.vid);
       if (target) setVid(target, true);
     };
@@ -147,63 +155,60 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   if (page === "models") {
-    let form = "全部", tier = "全部", kw = "";
+    let form = "全部", kw = "";
     const grid = document.getElementById("modelsGrid");
     const draw = () => {
-      const list = data.phones.filter((p) => (form === "全部" || p.formFactor === form) && (tier === "全部" || p.priceTier === tier) && (!kw || (p.name + p.subtitle + p.tagline).toLowerCase().includes(kw)));
-      grid.innerHTML = list.length ? list.map(renderLineupCard).join("") : `<div class="panel-b" style="grid-column:1/-1;text-align:center;color:var(--muted);">未找到符合条件的机型</div>`;
+      const list = data.phones.filter((p) => (form === "全部" || p.formFactor === form) && (!kw || (p.name + p.subtitle + p.tagline).toLowerCase().includes(kw)));
+      grid.innerHTML = list.length ? list.map(renderJewelCard).join("") : `<p style="color:var(--stone);">未找到匹配机型</p>`;
     };
     document.getElementById("formFilters").onclick = (e) => {
-      const b = e.target.closest(".seg-btn"); if (!b) return;
-      form = b.dataset.val; e.currentTarget.querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x === b)); draw();
-    };
-    document.getElementById("tierFilters").onclick = (e) => {
-      const b = e.target.closest(".seg-btn"); if (!b) return;
-      tier = b.dataset.val; e.currentTarget.querySelectorAll(".seg-btn").forEach((x) => x.classList.toggle("active", x === b)); draw();
+      const b = e.target.closest("button"); if (!b) return;
+      form = b.dataset.val; e.currentTarget.querySelectorAll("button").forEach((x) => { x.className = x === b ? "ou-btn ou-btn-stone" : "ou-btn ou-btn-outline"; x.style.padding = "8px 18px"; x.style.fontSize = "13px"; }); draw();
     };
     document.getElementById("searchInput").oninput = (e) => { kw = e.target.value.trim().toLowerCase(); draw(); };
-    document.getElementById("compareBody").innerHTML = data.phones
-      .map((p) => `<tr><td><strong><a class="link-blue" href="detail.html?id=${p.id}">${p.name}</a></strong></td><td>${p.priceText}</td><td>${p.formFactor}</td><td>${p.screen}</td><td>${p.camera}</td><td>${p.battery}</td></tr>`)
-      .join("");
     draw();
   }
 
   if (page === "detail") {
     const id = new URLSearchParams(location.search).get("id") || "mate70";
     const p = data.phones.find((x) => x.id === id) || data.phones[0];
-    document.title = `${p.name} — Bento 轻科技版`;
+    document.title = `${p.name} — Oura 静奢风格版`;
     document.getElementById("detailRoot").innerHTML = `
-      <div class="detail-card-b">
-        <div style="border-radius:14px;overflow:hidden;"><img src="${ASSET_BASE + p.image}" alt="${p.name}"></div>
-        <div>
-          <div class="bento-kicker">${p.series} · ${p.formFactor}</div>
-          <h1 style="font-size:36px;font-weight:600;letter-spacing:-0.02em;margin-bottom:8px;">${p.name}</h1>
-          <div style="font-size:20px;font-weight:600;color:var(--blue);margin-bottom:12px;">${p.priceText}</div>
-          <p style="color:var(--muted);margin-bottom:18px;">${p.tagline}</p>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:24px;">适用人群：${p.targetAudience}</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn-b btn-b-primary" href="booking.html?model=${p.id}">预约到店品鉴</a>
-            <a class="btn-b btn-b-ghost" href="models.html">返回全部机型</a>
+      <section class="ou-silver-world" style="padding:64px 0;">
+        <div class="container">
+          <div class="ou-ip-card" style="background:var(--cream);grid-template-columns:1.2fr 1fr;">
+            <div style="border-radius:28px;overflow:hidden;"><img src="${ASSET_BASE + p.image}" alt="${p.name}"></div>
+            <div>
+              <div class="ou-eyebrow">${p.series} · ${p.formFactor}</div>
+              <h1 style="font-family:var(--font-serif);font-size:42px;font-weight:300;line-height:1.1;margin-bottom:8px;">${p.name}</h1>
+              <div style="font-size:20px;font-weight:600;color:var(--stone);margin-bottom:14px;">${p.priceText}</div>
+              <p style="color:var(--stone);margin-bottom:24px;">${p.tagline}</p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <a class="ou-btn ou-btn-blue" href="booking.html?model=${p.id}">预约门店品鉴</a>
+                <a class="ou-btn ou-btn-outline" href="models.html">返回全系</a>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="specs-b">${Object.entries(p.specs).map(([k, v]) => `<div class="spec-tile"><span>${k}</span><strong>${v}</strong></div>`).join("")}</div>
-      <div class="panel-b" style="margin-bottom:28px;">
-        <h2 style="font-size:22px;margin-bottom:14px;">核心产品亮点</h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
-          ${p.highlights.map((h, i) => `<div style="background:var(--bg);padding:16px;border-radius:12px;font-size:14px;"><strong style="color:var(--blue);margin-right:8px;">0${i + 1}</strong>${h}</div>`).join("")}
+      </section>
+      <section class="container" style="padding:64px 0;">
+        <h2 class="ou-section-h2" style="font-size:36px;margin-bottom:24px;">精密规格档案</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:44px;">
+          ${Object.entries(p.specs).map(([k, v]) => `<div class="ou-card" style="padding:20px;"><span style="font-size:12px;color:var(--ash);display:block;">${k}</span><strong style="font-size:16px;margin-top:6px;display:block;">${v}</strong></div>`).join("")}
         </div>
-      </div>
-      <div class="panel-b">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
-          <h2 style="font-size:22px;">${p.name} 视频演示</h2>
-          <div class="segmented">
-            <button class="seg-btn active" id="btnOff">官方短片</button>
-            <button class="seg-btn" id="btnAi">AI 概念短片</button>
+        <div class="ou-earth-grid" style="grid-template-columns:repeat(2,1fr);">
+          ${p.highlights.map((h, i) => `<div class="ou-card"><span class="ou-eyebrow">0${i + 1}</span><p style="color:var(--stone);">${h}</p></div>`).join("")}
+        </div>
+      </section>
+      <section class="ou-ink-world" style="padding:72px 0;">
+        <div class="container">
+          <div class="ou-pill-tabs" style="margin-top:0;">
+            <button class="ou-pill-tab active" id="btnOff">官方实拍影片</button>
+            <button class="ou-pill-tab" id="btnAi">AI 视觉概念片</button>
           </div>
+          <div class="video-frame-wrap cinema-player" id="detailPlayer"><video id="detailVideo" playsinline preload="metadata" poster="${ASSET_BASE + p.image}" src="${ASSET_BASE + p.officialVideo}"></video></div>
         </div>
-        <div class="video-frame-wrap cinema-player" id="detailPlayer"><video id="detailVideo" playsinline preload="metadata" poster="${ASSET_BASE + p.image}" src="${ASSET_BASE + p.officialVideo}"></video></div>
-      </div>`;
+      </section>`;
     const v = document.getElementById("detailVideo");
     enhanceCinemaPlayer(document.getElementById("detailPlayer"), v);
     const b1 = document.getElementById("btnOff"), b2 = document.getElementById("btnAi");
@@ -219,10 +224,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       document.getElementById("copyTag").textContent = `${it.platform} · ${it.tag}`;
       document.getElementById("copyTitle").textContent = it.title;
       document.getElementById("copyContent").textContent = it.content;
-      tabs.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.key === k));
+      tabs.querySelectorAll("button").forEach((b) => { b.className = b.dataset.key === k ? "ou-btn ou-btn-stone" : "ou-btn ou-btn-outline"; b.style.padding = "8px 18px"; b.style.fontSize = "13px"; });
     };
-    tabs.innerHTML = keys.map((k, i) => `<button class="seg-btn ${i === 0 ? "active" : ""}" data-key="${k}">${data.socialCopy[k].platform}</button>`).join("");
-    tabs.onclick = (e) => { const b = e.target.closest(".seg-btn"); if (b) show(b.dataset.key); };
+    tabs.innerHTML = keys.map((k) => `<button data-key="${k}">${data.socialCopy[k].platform}</button>`).join("");
+    tabs.onclick = (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.key); };
     document.getElementById("copyActionBtn").onclick = async () => {
       try { await navigator.clipboard.writeText(document.getElementById("copyTitle").textContent + "\n\n" + document.getElementById("copyContent").textContent); } catch {}
     };
@@ -237,13 +242,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     const dIn = document.getElementById("visitDate");
     const tmr = new Date(Date.now() + 86400000).toISOString().split("T")[0];
     dIn.min = tmr; dIn.value = tmr;
-    const KEY = "huawei_style_b_bookings";
+    const KEY = "huawei_oura_bookings";
     const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
     const draw = () => {
       const arr = get();
       document.getElementById("recordsList").innerHTML = arr.length
-        ? arr.map((r, i) => `<div style="background:var(--bg);border-radius:12px;padding:14px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;"><strong>${r.modelName}</strong><span style="color:var(--blue);font-size:12px;">${r.code}</span></div><div style="font-size:12px;color:var(--muted);margin:6px 0;">${r.city} · ${r.store} ｜ ${r.date}</div><button class="seg-btn" style="background:#fff;" data-del="${i}">取消预约</button></div>`).join("")
-        : `<p style="color:var(--muted);font-size:14px;">暂无预约记录。</p>`;
+        ? arr.map((r, i) => `<div style="border-bottom:1px solid var(--hairline);padding:14px 0;"><div style="display:flex;justify-content:space-between;"><strong>${r.modelName}</strong><span style="color:var(--action-blue);font-size:13px;">${r.code}</span></div><div style="font-size:13px;color:var(--ash);margin:6px 0;">${r.city} · ${r.store} ｜ ${r.date}</div><button class="ou-btn ou-btn-outline" style="padding:5px 14px;font-size:12px;" data-del="${i}">取消预约</button></div>`).join("")
+        : `<p style="color:var(--ash);font-size:14px;">暂无预约记录。</p>`;
     };
     document.getElementById("recordsList").onclick = (e) => {
       const b = e.target.closest("[data-del]"); if (!b) return;
@@ -257,7 +262,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const code = "HW" + Math.floor(100000 + Math.random() * 900000);
       const arr = get(); arr.unshift({ code, modelName: chosen.name, city: document.getElementById("citySelect").value, store: document.getElementById("storeSelect").value, date: dIn.value, name, phone });
       localStorage.setItem(KEY, JSON.stringify(arr)); draw();
-      document.getElementById("modalBody").innerHTML = `<p>预约单号：<strong>${code}</strong></p><p>体验机型：${chosen.name}</p>`;
+      document.getElementById("modalBody").innerHTML = `<p>单号：<strong>${code}</strong></p><p>机型：${chosen.name}</p>`;
       document.getElementById("bookingModal").classList.add("open");
     };
     document.getElementById("closeModal").onclick = () => document.getElementById("bookingModal").classList.remove("open");

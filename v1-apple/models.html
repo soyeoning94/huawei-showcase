@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全系选购与对比 — Apple 风格版</title>
+  <link rel="icon" href="../assets/images/brand_ip_xiaoyi.png"><link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="models">
+  <nav class="ap-global-nav"><div class="ap-nav-wrap"><a href="index.html" style="font-weight:600;color:#fff;">HUAWEI</a><div class="ap-global-links"><a href="index.html">旗舰概览</a><a href="models.html" class="active">全系选购</a><a href="detail.html?id=matext">Mate XT</a><a href="brand.html">AI 物料</a><a href="booking.html">零售门店</a></div></div></nav>
+  <header class="ap-sub-nav"><div class="ap-nav-wrap"><a class="ap-sub-title" href="index.html">全系选购</a><div class="ap-sub-right"><a href="index.html">返回概览</a><a class="ap-sub-cta" href="booking.html">预约品鉴</a></div></div></header>
+
+  <section class="ap-store-band">
+    <div class="ap-container">
+      <h1 style="font-size:clamp(32px,4vw,48px);font-weight:600;margin-bottom:8px;">选购你的华为旗舰。</h1>
+      <p style="font-size:19px;color:var(--ink-48);margin-bottom:32px;">按形态与价位筛选，或直接对比四款机型核心规格。</p>
+      <div class="ap-filter-bar">
+        <div class="ap-filter-chips" id="formFilters">
+          <button class="ap-light-chip active" data-val="全部">全部形态</button>
+          <button class="ap-light-chip" data-val="直板旗舰">直板旗舰</button>
+          <button class="ap-light-chip" data-val="折叠屏">折叠屏</button>
+          <button class="ap-light-chip" data-val="潮流人像">潮流人像</button>
+        </div>
+        <div class="ap-filter-chips" id="tierFilters">
+          <button class="ap-light-chip active" data-val="全部">全价位</button>
+          <button class="ap-light-chip" data-val="5000元以下">5000元以下</button>
+          <button class="ap-light-chip" data-val="5000-10000元">5000-10000元</button>
+          <button class="ap-light-chip" data-val="万元以上">万元以上</button>
+        </div>
+        <input class="ap-search" id="searchInput" type="search" placeholder="搜索机型...">
+      </div>
+      <div class="ap-store-grid" id="modelsGrid"></div>
+      <h2 style="font-size:28px;font-weight:600;margin-bottom:18px;">规格对比</h2>
+      <div class="ap-table-card"><table><thead><tr><th>机型</th><th>起售价</th><th>形态</th><th>屏幕</th><th>核心影像</th><th>续航快充</th></tr></thead><tbody id="compareBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <footer class="ap-footer"><div class="ap-footer-inner">华为手机 HUAWEI · Apple DESIGN.md 规范 ｜ <a class="ap-link" style="font-size:12px;" href="index.html">返回概览</a></div></footer>
+  <script src="../data/phones-fallback.js"></script><script src="js/app.js"></script>
+</body>
+</html>

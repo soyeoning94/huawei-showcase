@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华为手机 HUAWEI — Oura DESIGN.md 静奢奶油三域版</title>
+  <link rel="icon" href="../assets/images/brand_ip_xiaoyi.png"><link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header class="ou-nav">
+    <div class="container ou-nav-inner">
+      <a class="ou-brand" href="index.html">HUAWEI</a>
+      <nav class="ou-links" id="navLinks">
+        <a href="index.html" class="active">探索</a>
+        <a href="models.html">全系旗舰</a>
+        <a href="brand.html">鸿蒙手记</a>
+        <a href="booking.html" class="ou-btn ou-btn-blue" style="padding:9px 20px;font-size:13px;">预约品鉴</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle">目录</button>
+    </div>
+  </header>
+
+  <!-- 世界一：奶油纸静奢 Hero -->
+  <section class="ou-hero">
+    <div class="container">
+      <div class="ou-hero-top">
+        <div class="ou-eyebrow">HUAWEI 2026 · QUIET LUXURY HARDWARE</div>
+        <h1>极致科技，温柔入掌。</h1>
+        <p>当精密光学、三折叠力学与 HarmonyOS 原生智能融于一体，科技不再喧哗，而是悄然陪伴每一次灵感与远行。</p>
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+          <a class="ou-btn ou-btn-blue" href="models.html">探索全系旗舰</a>
+          <a class="ou-btn ou-btn-outline" href="#inkCinema">观看品牌影像</a>
+        </div>
+      </div>
+      <div class="ou-hero-frame">
+        <img src="../assets/images/hero_huawei.png" alt="华为旗舰手机">
+      </div>
+    </div>
+  </section>
+
+  <!-- 大地色系三大科技指数卡（Clay / Forest / Gold Pale） -->
+  <section class="ou-earth-section">
+    <div class="container ou-earth-grid">
+      <div class="ou-earth-card ou-card-clay">
+        <div>
+          <div class="ou-eyebrow" style="color:rgba(247,241,232,0.75);">XMAGE 红枫原色影像</div>
+          <div class="ou-earth-num">150万</div>
+          <p>多光谱通道精准捕捉真实光线色彩，搭配一英寸超聚光伸缩主摄，暗光与高速瞬间皆具油画质感。</p>
+        </div>
+      </div>
+      <div class="ou-earth-card ou-card-forest">
+        <div>
+          <div class="ou-eyebrow" style="color:var(--sage-pale);">双向卫星通信安全感</div>
+          <div class="ou-earth-num">无网直连</div>
+          <p>支持北斗卫星图片消息与天通卫星通话，深入旷野、海岛或山岳，依然与世界保持安心连接。</p>
+        </div>
+      </div>
+      <div class="ou-earth-card ou-card-gold">
+        <div>
+          <div class="ou-eyebrow" style="color:var(--espresso);">超形态三折叠与快充</div>
+          <div class="ou-earth-num">10.2″ / 100W</div>
+          <p>3.6mm 纤薄天工铰链将平板折入口袋，配合至高 100W 超级快充，随时从容进入创作状态。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 世界二：冷银金属珠宝展台世界 -->
+  <section class="ou-silver-world">
+    <div class="container">
+      <div class="ou-eyebrow">THE SILVER STAGE · 旗舰工艺陈列</div>
+      <h2 class="ou-section-h2">如珠宝般打磨的四款旗舰。</h2>
+      <p style="color:var(--stone);max-width:560px;">从 3,699 元潮流人像到 19,999 元三折叠非凡大师，每一席皆经精密光学与触感雕琢。</p>
+      <div class="ou-jewel-grid" id="jewelGrid"></div>
+    </div>
+  </section>
+
+  <!-- 世界三：纯黑墨桌世界（大银幕影院 + 奶油色社媒剪报浮于黑桌） -->
+  <section class="ou-ink-world" id="inkCinema">
+    <div class="container">
+      <div style="text-align:center;">
+        <div class="ou-eyebrow" style="color:var(--gold-pale);">THE INK STAGE · 影像与传播剪报</div>
+        <h2 class="ou-section-h2" style="color:#fff;">一镜入画，声色非凡。</h2>
+      </div>
+      <div class="ou-pill-tabs" id="videoTabs"></div>
+      <div class="video-frame-wrap cinema-player" id="homeVideoPlayer">
+        <video id="mainVideo" playsinline preload="metadata" poster="../assets/images/video_poster.png"></video>
+      </div>
+      <div style="text-align:center;margin-top:20px;">
+        <h3 id="videoTitle" style="font-family:var(--font-serif);font-size:22px;font-weight:400;"></h3>
+        <p id="videoDesc" style="font-size:14px;color:var(--mute);max-width:660px;margin:6px auto 0;"></p>
+      </div>
+
+      <!-- Oura 经典：奶油色剪报卡片浮于纯黑桌面 -->
+      <div class="ou-clippings-grid" id="clippingsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 小艺智能体静奢展区 -->
+  <section class="ou-ip-band">
+    <div class="container">
+      <div class="ou-ip-card">
+        <div style="border-radius:24px;overflow:hidden;"><img src="../assets/images/brand_ip_xiaoyi.png" alt="小艺智能体"></div>
+        <div>
+          <div class="ou-eyebrow">XIAOYI HARMONYOS · 智慧伴随</div>
+          <h2 class="ou-section-h2" style="font-size:38px;">安静在侧，有求必应。</h2>
+          <p style="color:var(--stone);margin-bottom:26px;">小艺端云大模型与原生鸿蒙融为一体，无论是旅途修图、文档摘要还是跨端接续，皆在轻声对话间完成。</p>
+          <a class="ou-btn ou-btn-blue" href="booking.html">预约线下静享品鉴</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ou-footer">
+    <div class="container ou-footer-inner">
+      <div>华为手机 HUAWEI · 严格依据 GitHub `oura/DESIGN.md` 三色域规范构建</div>
+      <div><a href="../styles.html" style="color:#fff;">返回三版选款台</a> ｜ <a href="booking.html" style="color:#fff;">预约品鉴</a></div>
+    </div>
+  </footer>
+
+  <script src="../data/phones-fallback.js"></script><script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华为手机 HUAWEI — DJI DESIGN.md 硬核展厅版</title>
+  <link rel="icon" href="../assets/images/brand_ip_xiaoyi.png"><link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <div class="dji-announce">HUAWEI 2026 旗舰影像矩阵现已全面开启全国智能生活馆品鉴 <a href="booking.html">立即预约 &rsaquo;</a></div>
+  <header class="dji-nav">
+    <div class="container dji-nav-inner">
+      <a class="dji-brand" href="index.html">HUAWEI</a>
+      <nav class="dji-links" id="navLinks">
+        <a href="index.html" class="active">旗舰展厅</a>
+        <a href="models.html">全部机型</a>
+        <a href="#compare">参数对比</a>
+        <a href="brand.html">鸿蒙 AI 物料</a>
+        <a href="booking.html" class="dji-store-pill">体验中心</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle">菜单</button>
+    </div>
+  </header>
+
+  <!-- DJI 招牌全幅轮播 Hero（左下角标题 + 幽灵胶囊 + 右下角 4 机型切换） -->
+  <section class="dji-hero">
+    <img class="dji-hero-bg" id="heroBg" src="../assets/images/phone_mate70.png" alt="华为旗舰轮播">
+    <div class="container dji-hero-content">
+      <div>
+        <div class="dji-hero-eyebrow" id="heroTier">FLAGSHIP</div>
+        <h1 id="heroTitle">HUAWEI Mate 70 Pro</h1>
+        <p id="heroSub"></p>
+        <div class="dji-hero-btns">
+          <a class="dji-primary-btn" id="heroLearn" href="detail.html?id=mate70">了解详情</a>
+          <a class="dji-ghost-btn" id="heroBook" href="booking.html?model=mate70">预约品鉴</a>
+        </div>
+      </div>
+      <div class="dji-carousel-dots" id="heroCarouselDots"></div>
+    </div>
+  </section>
+
+  <!-- DJI 招牌 124px 品类图标导航条 -->
+  <section class="dji-cat-strip">
+    <div class="container dji-cat-grid">
+      <a class="dji-cat-item" href="detail.html?id=mate70"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="8" r="2.5"/></svg><span>Mate 70 Pro</span></a>
+      <a class="dji-cat-item" href="detail.html?id=pura70"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg><span>Pura 70 Ultra</span></a>
+      <a class="dji-cat-item" href="detail.html?id=nova13"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></svg><span>nova 13 Pro</span></a>
+      <a class="dji-cat-item" href="detail.html?id=matext"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="2" y="4" width="6" height="16"/><rect x="9" y="4" width="6" height="16"/><rect x="16" y="4" width="6" height="16"/></svg><span>Mate XT 三折叠</span></a>
+      <a class="dji-cat-item" href="#mediaTheater"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>旗舰影像剧场</span></a>
+      <a class="dji-cat-item" href="brand.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 6h16M4 12h12M4 18h8"/></svg><span>AI 社媒文案</span></a>
+    </div>
+  </section>
+
+  <!-- DJI 16px 白缝 0px 直角双栏展厅瓦片 -->
+  <section class="dji-tiles-wrap">
+    <div class="dji-tiles-grid" id="djiTiles"></div>
+  </section>
+
+  <!-- DJI 招牌 4 列 40px 巨数字规格对比区 -->
+  <section class="dji-compare-sec" id="compare">
+    <div class="container">
+      <h2 class="dji-sec-title">热门旗舰核心规格对比</h2>
+      <div class="dji-comp-tabs" id="compTabs">
+        <button class="dji-comp-tab active" data-mode="imaging">屏幕 · 影像 · 售价</button>
+        <button class="dji-comp-tab" data-mode="power">电池 · 快充 · 卫星通信</button>
+      </div>
+      <div class="dji-comp-cols" id="djiCompareCols"></div>
+    </div>
+  </section>
+
+  <!-- DJI 纯黑方形媒体剧场 -->
+  <section class="dji-media-band" id="mediaTheater">
+    <div class="container">
+      <h2 class="dji-sec-title" style="color:#fff;margin-bottom:6px;">官方影像与 AI 概念短片</h2>
+      <p style="text-align:center;color:var(--steel);font-size:14px;">点击切换片源即可自动播放</p>
+      <div class="dji-media-toggles" id="videoTabs"></div>
+      <div class="video-frame-wrap cinema-player" id="homeVideoPlayer">
+        <video id="mainVideo" playsinline preload="metadata" poster="../assets/images/video_poster.png"></video>
+      </div>
+      <div style="text-align:center;margin-top:18px;">
+        <h3 id="videoTitle" style="font-size:18px;font-weight:600;"></h3>
+        <p id="videoDesc" style="font-size:13px;color:var(--steel);max-width:680px;margin:6px auto 0;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DJI #f7f9fa 服务亮点带 -->
+  <section class="dji-feature-band">
+    <div class="container dji-feature-grid">
+      <div class="dji-feature-item"><h3>红枫原色 XMAGE</h3><p>150 万多光谱通道，精准还原复杂光影</p></div>
+      <div class="dji-feature-item"><h3>100W 超级快充</h3><p>有线无线双快充，全天候高能在线</p></div>
+      <div class="dji-feature-item"><h3>双向卫星通信</h3><p>北斗发图 + 天通通话，无网环境仍可联络</p></div>
+      <div class="dji-feature-item"><h3>小艺 HarmonyOS</h3><p>端云大模型加持，全场景无缝协同</p></div>
+    </div>
+  </section>
+
+  <footer class="dji-footer">
+    <div class="container">
+      <div class="dji-footer-inner">
+        <div>华为手机 HUAWEI · 严格依据 GitHub `dji/DESIGN.md` 展厅规范构建</div>
+        <div><a href="../styles.html" style="color:#fff;">返回三版选款台</a> ｜ <a href="booking.html" style="color:#fff;">预约体验中心</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../data/phones-fallback.js"></script><script src="js/app.js"></script>
+</body>
+</html>

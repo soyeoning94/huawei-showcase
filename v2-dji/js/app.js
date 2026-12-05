@@ -98,26 +98,7 @@ function playAuto(video) {
   video.readyState >= 2 ? go() : (video.addEventListener("canplay", go, { once: true }), go());
 }
 
-function renderMatrixCard(p, i) {
-  return `
-    <article class="matrix-card">
-      <div class="matrix-img"><img src="${ASSET_BASE + p.image}" alt="${p.name}" loading="lazy"></div>
-      <div class="matrix-head">
-        <h3>${p.name}</h3>
-        <span class="matrix-price">${p.priceText}</span>
-      </div>
-      <div class="matrix-meta">UNIT_0${i + 1} // ${p.series} // ${p.formFactor}</div>
-      <div class="matrix-specs">
-        <div><span>DISPLAY</span><strong>${p.screen}</strong></div>
-        <div><span>OPTICS</span><strong>${p.camera}</strong></div>
-        <div><span>POWER</span><strong>${p.battery}</strong></div>
-      </div>
-      <div class="matrix-actions">
-        <a class="btn-lab btn-lab-orange" href="detail.html?id=${p.id}">INSPECT SPECS</a>
-        <a class="btn-lab" href="booking.html?model=${p.id}">BOOK LAB VISIT</a>
-      </div>
-    </article>`;
-}
+const TIER_MAP = { mate70: "FLAGSHIP · 全能旗舰", pura70: "ULTRA · 移动影像巅峰", nova13: "YOUTHFUL · 潮流人像", matext: "ULTIMATE DESIGN · 三折叠" };
 
 document.addEventListener("DOMContentLoaded", async () => {
   initMenu();
@@ -125,32 +106,68 @@ document.addEventListener("DOMContentLoaded", async () => {
   const page = document.body.dataset.page;
 
   if (page === "home") {
-    // Interactive Hero Hardware Switcher!
-    const selGrid = document.getElementById("unitSelector");
-    const heroImg = document.getElementById("heroUnitImg");
-    const heroDetailLink = document.getElementById("heroDetailLink");
-    const renderUnit = (p) => {
-      heroImg.src = ASSET_BASE + p.image;
-      heroImg.alt = p.name;
-      heroDetailLink.href = `detail.html?id=${p.id}`;
-      document.getElementById("telPrice").textContent = p.priceText;
-      document.getElementById("telScreen").textContent = p.screen;
-      document.getElementById("telCam").textContent = p.camera;
-      document.getElementById("telBat").textContent = p.battery;
-      selGrid.querySelectorAll(".unit-btn").forEach((b) => b.classList.toggle("active", b.dataset.id === p.id));
+    // Interactive DJI Hero Carousel across 4 models
+    const dots = document.getElementById("heroCarouselDots");
+    const setSlide = (p) => {
+      document.getElementById("heroBg").src = ASSET_BASE + p.image;
+      document.getElementById("heroTier").textContent = TIER_MAP[p.id] || p.series;
+      document.getElementById("heroTitle").textContent = p.name;
+      document.getElementById("heroSub").textContent = p.tagline;
+      document.getElementById("heroLearn").href = `detail.html?id=${p.id}`;
+      document.getElementById("heroBook").href = `booking.html?model=${p.id}`;
+      dots.querySelectorAll(".dji-slide-tab").forEach((b) => b.classList.toggle("active", b.dataset.id === p.id));
     };
-    selGrid.innerHTML = data.phones
-      .map((p, i) => `<button class="unit-btn ${i === 0 ? "active" : ""}" data-id="${p.id}"><span class="unit-code">UNIT_0${i + 1}</span><span class="unit-name">${p.name.replace("HUAWEI ", "")}</span></button>`)
+    dots.innerHTML = data.phones
+      .map((p, i) => `<button class="dji-slide-tab ${i === 0 ? "active" : ""}" data-id="${p.id}">${p.name.replace("HUAWEI ", "")}</button>`)
       .join("");
-    selGrid.onclick = (e) => {
-      const b = e.target.closest(".unit-btn");
+    dots.onclick = (e) => {
+      const b = e.target.closest(".dji-slide-tab");
       const target = b && data.phones.find((x) => x.id === b.dataset.id);
-      if (target) renderUnit(target);
+      if (target) setSlide(target);
     };
-    renderUnit(data.phones[0]);
+    setSlide(data.phones[0]);
 
-    // Channel Video Console
-    const chBar = document.getElementById("videoTabs");
+    // DJI 0px square-cornered two-up product showroom tiles
+    document.getElementById("djiTiles").innerHTML = data.phones
+      .map((p) => `
+        <article class="dji-tile">
+          <div>
+            <div class="dji-tier">${TIER_MAP[p.id]}</div>
+            <h2>${p.name}</h2>
+            <p>${p.subtitle} · ${p.priceText}</p>
+            <div class="dji-tile-links">
+              <a href="detail.html?id=${p.id}">了解更多 &rsaquo;</a>
+              <a href="booking.html?model=${p.id}">预约品鉴 &rsaquo;</a>
+            </div>
+          </div>
+          <div class="dji-tile-img"><img src="${ASSET_BASE + p.image}" alt="${p.name}" loading="lazy"></div>
+        </article>`)
+      .join("");
+
+    // DJI 4-Column Giant-Number Comparison Matrix
+    const compCols = document.getElementById("djiCompareCols");
+    const compTabs = document.getElementById("compTabs");
+    const drawCompare = (mode) => {
+      compTabs.querySelectorAll(".dji-comp-tab").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+      compCols.innerHTML = data.phones.map((p) => {
+        const blocks = mode === "power"
+          ? [[p.battery.split("·")[0].trim(), "高密度电池容量"], [p.battery.split("·")[1]?.trim() || "100W", "有线超级快充"], [p.satellite.split("+")[0].trim(), "卫星通信能力"]]
+          : [[p.screen.split(" ")[0], p.screen], [p.camera.slice(0, 8), p.camera], [p.priceText, "官方参考起售价"]];
+        return `
+          <div class="dji-comp-col">
+            <img src="${ASSET_BASE + p.image}" alt="${p.name}" loading="lazy">
+            <div class="dji-comp-name">${p.name.replace("HUAWEI ", "")}</div>
+            <div class="dji-comp-price">${p.series}</div>
+            ${blocks.map(([big, cap]) => `<div class="dji-spec-block"><div class="dji-spec-big">${big}</div><div class="dji-spec-cap">${cap}</div></div>`).join("")}
+            <div style="margin-top:16px;"><a class="dji-primary-btn" href="detail.html?id=${p.id}">查看详情</a></div>
+          </div>`;
+      }).join("");
+    };
+    compTabs.onclick = (e) => { const b = e.target.closest(".dji-comp-tab"); if (b) drawCompare(b.dataset.mode); };
+    drawCompare("imaging");
+
+    // DJI Media Theater
+    const tabs = document.getElementById("videoTabs");
     const player = document.getElementById("mainVideo");
     enhanceCinemaPlayer(document.getElementById("homeVideoPlayer"), player);
     const setVid = (v, auto) => {
@@ -160,80 +177,82 @@ document.addEventListener("DOMContentLoaded", async () => {
       player.load();
       document.getElementById("videoTitle").textContent = v.title;
       document.getElementById("videoDesc").textContent = v.description;
-      chBar.querySelectorAll(".ch-btn").forEach((b) => b.classList.toggle("active", b.dataset.vid === v.id));
+      tabs.querySelectorAll(".dji-media-btn").forEach((b) => b.classList.toggle("active", b.dataset.vid === v.id));
       if (auto) playAuto(player);
     };
-    chBar.innerHTML = data.videos
-      .map((v, i) => `<button class="ch-btn ${i === 0 ? "active" : ""}" data-vid="${v.id}"><span class="ch-id">CH-0${i + 1} // LIVE</span><span class="ch-name">${v.tabLabel}</span></button>`)
-      .join("");
-    chBar.onclick = (e) => {
-      const b = e.target.closest(".ch-btn");
+    tabs.innerHTML = data.videos.map((v, i) => `<button class="dji-media-btn ${i === 0 ? "active" : ""}" data-vid="${v.id}">${v.tabLabel}</button>`).join("");
+    tabs.onclick = (e) => {
+      const b = e.target.closest(".dji-media-btn");
       const target = b && data.videos.find((v) => v.id === b.dataset.vid);
       if (target) setVid(target, true);
     };
     setVid(data.videos[0], false);
-
-    document.getElementById("matrixGrid").innerHTML = data.phones.map(renderMatrixCard).join("");
   }
 
   if (page === "models") {
-    let form = "全部", tier = "全部", kw = "";
+    let form = "全部", kw = "";
     const grid = document.getElementById("modelsGrid");
     const draw = () => {
-      const list = data.phones.filter((p) => (form === "全部" || p.formFactor === form) && (tier === "全部" || p.priceTier === tier) && (!kw || (p.name + p.subtitle + p.tagline).toLowerCase().includes(kw)));
-      grid.innerHTML = list.length ? list.map(renderMatrixCard).join("") : `<div class="lab-panel" style="grid-column:1/-1;color:var(--muted);">NO MATCHING HARDWARE UNITS.</div>`;
+      const list = data.phones.filter((p) => (form === "全部" || p.formFactor === form) && (!kw || (p.name + p.subtitle + p.tagline).toLowerCase().includes(kw)));
+      grid.innerHTML = list.length ? list.map((p) => `
+        <article class="dji-tile">
+          <div>
+            <div class="dji-tier">${TIER_MAP[p.id]}</div>
+            <h2>${p.name}</h2>
+            <p>${p.subtitle} · ${p.priceText}</p>
+            <div class="dji-tile-links"><a href="detail.html?id=${p.id}">了解更多 &rsaquo;</a><a href="booking.html?model=${p.id}">预约品鉴 &rsaquo;</a></div>
+          </div>
+          <div class="dji-tile-img"><img src="${ASSET_BASE + p.image}" alt="${p.name}"></div>
+        </article>`).join("") : `<p style="padding:36px;text-align:center;color:var(--ink-2);">未找到匹配机型</p>`;
     };
     document.getElementById("formFilters").onclick = (e) => {
-      const b = e.target.closest(".chip-btn"); if (!b) return;
-      form = b.dataset.val; e.currentTarget.querySelectorAll(".chip-btn").forEach((x) => x.classList.toggle("active", x === b)); draw();
-    };
-    document.getElementById("tierFilters").onclick = (e) => {
-      const b = e.target.closest(".chip-btn"); if (!b) return;
-      tier = b.dataset.val; e.currentTarget.querySelectorAll(".chip-btn").forEach((x) => x.classList.toggle("active", x === b)); draw();
+      const b = e.target.closest(".dji-comp-tab"); if (!b) return;
+      form = b.dataset.val; e.currentTarget.querySelectorAll(".dji-comp-tab").forEach((x) => x.classList.toggle("active", x === b)); draw();
     };
     document.getElementById("searchInput").oninput = (e) => { kw = e.target.value.trim().toLowerCase(); draw(); };
-    document.getElementById("compareBody").innerHTML = data.phones
-      .map((p) => `<tr><td><strong><a style="color:var(--orange);" href="detail.html?id=${p.id}">${p.name}</a></strong></td><td class="mono">${p.priceText}</td><td>${p.formFactor}</td><td>${p.screen}</td><td>${p.camera}</td><td class="mono">${p.battery}</td></tr>`)
-      .join("");
     draw();
   }
 
   if (page === "detail") {
     const id = new URLSearchParams(location.search).get("id") || "mate70";
     const p = data.phones.find((x) => x.id === id) || data.phones[0];
-    document.title = `${p.name} // HUAWEI LAB`;
+    document.title = `${p.name} — DJI 展厅风格版`;
     document.getElementById("detailRoot").innerHTML = `
-      <div class="lab-hero-grid" style="margin-bottom:44px;">
-        <div class="lab-console">
+      <div class="container">
+        <div class="dji-store-split">
           <div>
-            <div class="sys-tag">${p.series} // ${p.formFactor}</div>
-            <h1>${p.name}</h1>
-            <div class="mono" style="font-size:22px;color:var(--orange);margin:10px 0 14px;">${p.priceText}</div>
-            <p>${p.tagline}<br><br>TARGET: ${p.targetAudience}</p>
+            <div style="background:var(--fog);margin-bottom:20px;"><img src="${ASSET_BASE + p.image}" alt="${p.name}" style="width:100%;"></div>
+            <div class="video-frame-wrap cinema-player" id="detailPlayer"><video id="detailVideo" playsinline preload="metadata" poster="${ASSET_BASE + p.image}" src="${ASSET_BASE + p.officialVideo}"></video></div>
+            <div style="display:flex;gap:10px;margin-top:12px;">
+              <button class="dji-primary-btn" id="btnOff">播放官方短片</button>
+              <button class="dji-ghost-btn" style="color:var(--ink);border-color:var(--ink);" id="btnAi">播放 AI 概念片</button>
+            </div>
           </div>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a class="btn-lab btn-lab-orange" href="booking.html?model=${p.id}">BOOK LAB DEMO</a>
-            <a class="btn-lab" href="models.html">ALL UNITS</a>
+          <div>
+            <div class="dji-tier">${TIER_MAP[p.id]}</div>
+            <h1 style="font-size:34px;font-weight:600;letter-spacing:-0.03em;margin-bottom:8px;">${p.name}</h1>
+            <div style="font-size:22px;font-weight:600;color:var(--ink);margin-bottom:14px;">${p.priceText}</div>
+            <p style="font-size:14px;color:var(--ink-2);margin-bottom:20px;">${p.tagline}</p>
+            <div class="dji-option-card active">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <strong>标准旗舰版</strong><span style="background:var(--badge-orange);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;">主推配置</span>
+              </div>
+              <div style="font-size:13px;color:var(--ink-2);">${p.screen} ｜ ${p.camera} ｜ ${p.battery}</div>
+            </div>
+            <div style="background:var(--panel);border-radius:8px;padding:16px;margin-bottom:20px;font-size:13px;color:var(--ink-2);">
+              ${p.highlights.map((h) => `<div style="margin-bottom:6px;">• ${h}</div>`).join("")}
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a class="dji-btn-buy" href="booking.html?model=${p.id}">立即预约品鉴</a>
+              <a class="dji-btn-tint" href="models.html">返回全部机型</a>
+            </div>
           </div>
         </div>
-        <div class="lab-stage-img"><img src="${ASSET_BASE + p.image}" alt="${p.name}"></div>
-      </div>
-      <div class="lab-sec-head"><h2>硬件参数表</h2><span class="lab-sec-code">TELEMETRY // SPECS</span></div>
-      <div class="specs-lab">${Object.entries(p.specs).map(([k, v]) => `<div class="spec-cell"><span>${k}</span><strong>${v}</strong></div>`).join("")}</div>
-      <div class="lab-sec-head"><h2>工程亮点</h2><span class="lab-sec-code">HIGHLIGHTS 01-04</span></div>
-      <div class="matrix-grid" style="margin-bottom:48px;">
-        ${p.highlights.map((h, i) => `<div class="matrix-card" style="padding:20px;"><span class="mono" style="color:var(--orange);font-size:12px;margin-bottom:8px;">// 0${i + 1}</span><p style="font-size:14px;color:var(--ink);">${h}</p></div>`).join("")}
-      </div>
-      <div class="ch-bar" style="grid-template-columns:repeat(2,1fr);">
-        <button class="ch-btn active" id="btnOff"><span class="ch-id">FEED_01</span><span class="ch-name">官方产品实拍短片</span></button>
-        <button class="ch-btn" id="btnAi"><span class="ch-id">FEED_02</span><span class="ch-name">AI 视觉概念短片</span></button>
-      </div>
-      <div class="video-frame-wrap cinema-player" id="detailPlayer"><video id="detailVideo" playsinline preload="metadata" poster="${ASSET_BASE + p.image}" src="${ASSET_BASE + p.officialVideo}"></video></div>`;
+      </div>`;
     const v = document.getElementById("detailVideo");
     enhanceCinemaPlayer(document.getElementById("detailPlayer"), v);
-    const b1 = document.getElementById("btnOff"), b2 = document.getElementById("btnAi");
-    b1.onclick = () => { v.src = ASSET_BASE + p.officialVideo; v.load(); playAuto(v); b1.classList.add("active"); b2.classList.remove("active"); };
-    b2.onclick = () => { v.src = ASSET_BASE + p.aiVideo; v.load(); playAuto(v); b2.classList.add("active"); b1.classList.remove("active"); };
+    document.getElementById("btnOff").onclick = () => { v.src = ASSET_BASE + p.officialVideo; v.load(); playAuto(v); };
+    document.getElementById("btnAi").onclick = () => { v.src = ASSET_BASE + p.aiVideo; v.load(); playAuto(v); };
   }
 
   if (page === "brand") {
@@ -241,13 +260,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     const keys = Object.keys(data.socialCopy);
     const show = (k) => {
       const it = data.socialCopy[k];
-      document.getElementById("copyTag").textContent = `${it.platform} // ${it.tag}`;
+      document.getElementById("copyTag").textContent = `${it.platform} · ${it.tag}`;
       document.getElementById("copyTitle").textContent = it.title;
       document.getElementById("copyContent").textContent = it.content;
-      tabs.querySelectorAll(".chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.key === k));
+      tabs.querySelectorAll(".dji-comp-tab").forEach((b) => b.classList.toggle("active", b.dataset.key === k));
     };
-    tabs.innerHTML = keys.map((k, i) => `<button class="chip-btn ${i === 0 ? "active" : ""}" data-key="${k}">${data.socialCopy[k].platform}</button>`).join("");
-    tabs.onclick = (e) => { const b = e.target.closest(".chip-btn"); if (b) show(b.dataset.key); };
+    tabs.innerHTML = keys.map((k, i) => `<button class="dji-comp-tab ${i === 0 ? "active" : ""}" data-key="${k}">${data.socialCopy[k].platform}</button>`).join("");
+    tabs.onclick = (e) => { const b = e.target.closest(".dji-comp-tab"); if (b) show(b.dataset.key); };
     document.getElementById("copyActionBtn").onclick = async () => {
       try { await navigator.clipboard.writeText(document.getElementById("copyTitle").textContent + "\n\n" + document.getElementById("copyContent").textContent); } catch {}
     };
@@ -262,13 +281,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     const dIn = document.getElementById("visitDate");
     const tmr = new Date(Date.now() + 86400000).toISOString().split("T")[0];
     dIn.min = tmr; dIn.value = tmr;
-    const KEY = "huawei_style_c_bookings";
+    const KEY = "huawei_dji_bookings";
     const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
     const draw = () => {
       const arr = get();
       document.getElementById("recordsList").innerHTML = arr.length
-        ? arr.map((r, i) => `<div style="border-top:1px solid var(--line);padding:14px 0;"><div style="display:flex;justify-content:space-between;"><strong>${r.modelName}</strong><span class="mono" style="color:var(--orange);font-size:12px;">${r.code}</span></div><div style="font-size:12px;color:var(--muted);margin:6px 0;">${r.city} · ${r.store} ｜ ${r.date}</div><button class="chip-btn" data-del="${i}">CANCEL</button></div>`).join("")
-        : `<p class="mono" style="color:var(--muted);font-size:12px;">NO_RECORDS_FOUND</p>`;
+        ? arr.map((r, i) => `<div class="dji-option-card"><div style="display:flex;justify-content:space-between;"><strong>${r.modelName}</strong><span style="color:var(--store-blue);font-size:13px;">${r.code}</span></div><div style="font-size:13px;color:var(--ink-2);margin:6px 0;">${r.city} · ${r.store} ｜ ${r.date}</div><button class="dji-btn-tint" style="height:30px;padding:0 14px;font-size:12px;" data-del="${i}">取消预约</button></div>`).join("")
+        : `<p style="color:var(--ink-2);font-size:14px;">暂无预约记录。</p>`;
     };
     document.getElementById("recordsList").onclick = (e) => {
       const b = e.target.closest("[data-del]"); if (!b) return;
@@ -282,7 +301,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const code = "HW" + Math.floor(100000 + Math.random() * 900000);
       const arr = get(); arr.unshift({ code, modelName: chosen.name, city: document.getElementById("citySelect").value, store: document.getElementById("storeSelect").value, date: dIn.value, name, phone });
       localStorage.setItem(KEY, JSON.stringify(arr)); draw();
-      document.getElementById("modalBody").innerHTML = `<p class="mono">ID: <strong style="color:var(--orange);">${code}</strong></p><p style="margin-top:6px;">UNIT: ${chosen.name}</p>`;
+      document.getElementById("modalBody").innerHTML = `<p>单号：<strong>${code}</strong></p><p>机型：${chosen.name}</p>`;
       document.getElementById("bookingModal").classList.add("open");
     };
     document.getElementById("closeModal").onclick = () => document.getElementById("bookingModal").classList.remove("open");

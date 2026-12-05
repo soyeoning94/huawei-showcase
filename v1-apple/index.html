@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华为手机 HUAWEI — Apple DESIGN.md 博物馆画廊版</title>
+  <link rel="icon" href="../assets/images/brand_ip_xiaoyi.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <!-- Apple 44px 纯黑全局导航 -->
+  <nav class="ap-global-nav">
+    <div class="ap-nav-wrap">
+      <a href="index.html" style="font-weight:600;color:#fff;">HUAWEI</a>
+      <div class="ap-global-links">
+        <a href="index.html" class="active">旗舰概览</a>
+        <a href="models.html">全系选购</a>
+        <a href="detail.html?id=matext">Mate XT</a>
+        <a href="brand.html">AI 物料</a>
+        <a href="booking.html">零售门店</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Apple 52px 磨砂羊皮纸二级产品栏 -->
+  <header class="ap-sub-nav">
+    <div class="ap-nav-wrap">
+      <a class="ap-sub-title" href="index.html">华为手机 2026</a>
+      <div class="ap-sub-right">
+        <a href="#tile-mate70">Mate 70 Pro</a>
+        <a href="#tile-matext">Mate XT</a>
+        <a href="#cinema">官方影片</a>
+        <a class="ap-sub-cta" href="booking.html">预约品鉴</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tile 1: 纯黑全幅主视觉瓷砖（Apple 招牌：居中大字 + 极简双蓝 CTA + 无框超大产品图） -->
+  <section class="ap-tile ap-tile-black" id="tile-mate70">
+    <h1>HUAWEI Mate 70 Pro</h1>
+    <p class="ap-lead">红枫原色影像，原生鸿蒙如此流畅。</p>
+    <p class="ap-price-note">RMB 6,499 起 · 5500 mAh · 100W 超级快充</p>
+    <div class="ap-cta-row">
+      <a class="ap-btn-pill" href="detail.html?id=mate70">进一步了解</a>
+      <a class="ap-btn-pill ap-btn-outline" href="booking.html?model=mate70">预约品鉴</a>
+    </div>
+    <div class="ap-hero-stage">
+      <img src="../assets/images/hero_huawei.png" alt="华为旗舰手机">
+    </div>
+  </section>
+
+  <!-- Tile 2: 羊皮纸浅灰全幅瓷砖（无缝黑白交替） -->
+  <section class="ap-tile ap-tile-parchment" id="tile-matext">
+    <h2>HUAWEI Mate XT 非凡大师</h2>
+    <p class="ap-lead">10.2 英寸超形态三折叠，展开最薄 3.6 毫米。</p>
+    <p class="ap-price-note">RMB 19,999 起 · 华为天工铰链 · 单/双/三屏自由切换</p>
+    <div class="ap-cta-row">
+      <a class="ap-btn-pill" href="detail.html?id=matext">进一步了解</a>
+      <a class="ap-btn-pill ap-btn-outline" href="booking.html?model=matext">预约品鉴</a>
+    </div>
+    <div class="ap-hero-stage">
+      <img src="../assets/images/phone_matext.png" alt="HUAWEI Mate XT 三折叠">
+    </div>
+  </section>
+
+  <!-- Tile 3: Apple 50/50 贴边双瓷砖（12px 白缝：左炭黑 Pura 70 Ultra + 右纯白 nova 13 Pro） -->
+  <section class="ap-promo-grid">
+    <article class="ap-promo-tile ap-tile-dark1">
+      <div>
+        <h3>Pura 70 Ultra</h3>
+        <p>一英寸超聚光伸缩主摄，定格 300km/h 瞬间。</p>
+        <div class="ap-cta-row" style="margin-bottom:0;">
+          <a class="ap-btn-pill" href="detail.html?id=pura70">进一步了解</a>
+          <a class="ap-btn-pill ap-btn-outline" href="booking.html?model=pura70">预约品鉴</a>
+        </div>
+      </div>
+      <div class="ap-promo-media"><img src="../assets/images/phone_pura70.png" alt="Pura 70 Ultra"></div>
+    </article>
+
+    <article class="ap-promo-tile ap-tile-parchment">
+      <div>
+        <h3>nova 13 Pro</h3>
+        <p>前置 6000 万双摄，AI 最佳表情每张都出片。</p>
+        <div class="ap-cta-row" style="margin-bottom:0;">
+          <a class="ap-btn-pill" href="detail.html?id=nova13">进一步了解</a>
+          <a class="ap-btn-pill ap-btn-outline" href="booking.html?model=nova13">预约品鉴</a>
+        </div>
+      </div>
+      <div class="ap-promo-media"><img src="../assets/images/phone_nova13.png" alt="nova 13 Pro"></div>
+    </article>
+  </section>
+
+  <!-- Tile 4: Apple TV+ 风格纯黑影院 -->
+  <section class="ap-cinema-band" id="cinema">
+    <div class="ap-cinema-inner">
+      <h2 style="font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-0.02em;">影像与概念大片。</h2>
+      <p style="font-size:19px;color:var(--body-muted);margin-top:8px;">点选下方影片即刻自动放映。</p>
+      <div class="ap-cinema-tabs" id="videoTabs"></div>
+      <div class="video-frame-wrap cinema-player" id="homeVideoPlayer">
+        <video id="mainVideo" playsinline preload="metadata" poster="../assets/images/video_poster.png"></video>
+      </div>
+      <div style="margin-top:20px;">
+        <h3 id="videoTitle" style="font-size:21px;font-weight:600;"></h3>
+        <p id="videoDesc" style="font-size:15px;color:var(--body-muted);max-width:680px;margin:6px auto 0;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tile 5: 50/50 双瓷砖（左：小艺智能体 + 右：三平台 AI 营销文案） -->
+  <section class="ap-promo-grid">
+    <article class="ap-promo-tile ap-tile-parchment">
+      <div>
+        <h3>小艺 HarmonyOS</h3>
+        <p>系统级端云大模型，全场景主动智慧服务。</p>
+        <a class="ap-link" href="brand.html">探索 AI 物料与文案 &rsaquo;</a>
+      </div>
+      <div class="ap-promo-media" style="max-width:360px;margin:28px auto 0;"><img src="../assets/images/brand_ip_xiaoyi.png" alt="小艺 3D 智能体" style="aspect-ratio:1/1;"></div>
+    </article>
+
+    <article class="ap-promo-tile ap-tile-dark2">
+      <div>
+        <h3>全系规格对比</h3>
+        <p>对比 Mate 70 Pro、Pura 70 Ultra、nova 13 Pro 与 Mate XT。</p>
+        <div class="ap-cta-row" style="margin-bottom:0;">
+          <a class="ap-btn-pill" href="models.html">进入选购对比</a>
+        </div>
+      </div>
+      <div class="ap-promo-media"><img src="../assets/images/phone_mate70.png" alt="Mate 70 Pro"></div>
+    </article>
+  </section>
+
+  <!-- Apple 羊皮纸多列页脚 -->
+  <footer class="ap-footer">
+    <div class="ap-footer-inner">
+      <div class="ap-footer-cols">
+        <div><h4>选购及了解</h4><a href="detail.html?id=mate70">Mate 70 Pro</a><a href="detail.html?id=pura70">Pura 70 Ultra</a><a href="detail.html?id=nova13">nova 13 Pro</a><a href="detail.html?id=matext">Mate XT 非凡大师</a></div>
+        <div><h4>智能生态</h4><a href="brand.html">小艺 HarmonyOS</a><a href="brand.html">微博营销文案</a><a href="brand.html">小红书种草笔记</a><a href="brand.html">抖音分镜脚本</a></div>
+        <div><h4>零售服务</h4><a href="booking.html">预约华为旗舰店</a><a href="models.html">全系参数对比</a><a href="#cinema">品牌影像影院</a></div>
+        <div><h4>设计基准</h4><a href="index.html">Apple DESIGN.md 规范</a><a href="../styles.html">返回三版选款台</a></div>
+      </div>
+      <div>华为手机 HUAWEI · 严格依据 GitHub `apple/DESIGN.md` 视觉系统构建 ｜ 数据源：data/phones.json</div>
+    </div>
+  </footer>
+
+  <script src="../data/phones-fallback.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
