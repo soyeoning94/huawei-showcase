@@ -14,12 +14,12 @@
   "videos": [
     {
       "id": "ai-promo",
-      "tabLabel": "AI 品牌概念宣传片",
-      "title": "华为旗舰手机 AI 视觉概念宣传片",
-      "tag": "AI 生成 · 视觉大片",
+      "tabLabel": "AI 图生视频广告大片",
+      "title": "华为旗舰手机 AI 图生视频宣传片（含原生配乐）",
+      "tag": "AI 图生视频 · 720p 24fps",
       "src": "assets/videos/ai_promo_video.mp4",
       "poster": "assets/images/video_poster.png",
-      "description": "围绕「极致科技，致敬非凡」主题打造的 AI 旗舰手机视觉宣传短片，展现星耀环影像模组、三折叠形态与鸿蒙智美设计。"
+      "description": "以 AI 生成的华为旗舰悬浮主视觉为首帧，通过 AI 图生视频大模型直出 8 秒电影级 3D 环绕宣传片：玄武岩台面上机身平稳悬浮旋转 180°，完整展示星环影像模组、金属中框与微曲全面屏，自带空灵电子合成器原生配乐。"
     },
     {
       "id": "official-mate70",

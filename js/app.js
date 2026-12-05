@@ -381,11 +381,11 @@ async function initDetailPage(data) {
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;">
         <div>
           <h2 style="font-size:26px;font-weight:300;">${phone.name} 双版本影像体验</h2>
-          <p style="color:var(--text-on-dark-muted);font-size:14px;margin-top:4px;">切换观看官方产品短片或 AI 视觉宣传短片</p>
+          <p style="color:var(--text-on-dark-muted);font-size:14px;margin-top:4px;">切换观看官方产品短片或 AI 图生视频广告大片</p>
         </div>
         <div class="underline-tabs" style="margin-bottom:0;border-bottom:none;">
           <button class="tab-btn active" id="btnOfficialVid">官方产品短片</button>
-          <button class="tab-btn" id="btnAiVid">AI 概念宣传片</button>
+          <button class="tab-btn" id="btnAiVid">AI 图生视频大片</button>
         </div>
       </div>
       <div class="video-frame-wrap cinema-player" id="detailVideoPlayer">
