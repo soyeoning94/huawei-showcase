@@ -2,22 +2,36 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>体验中心预约 — DJI 展厅风格版</title>
+  <title>体验中心预约 — 华为手机旗舰展厅</title>
   <link rel="icon" href="../assets/images/brand_ip_xiaoyi.png"><link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="booking">
-  <header class="dji-nav"><div class="container dji-nav-inner"><a class="dji-brand" href="index.html">HUAWEI</a><nav class="dji-links" id="navLinks"><a href="index.html">旗舰展厅</a><a href="models.html">全部机型</a><a href="brand.html">鸿蒙 AI 物料</a><a href="booking.html" class="dji-store-pill">体验中心</a></nav><button class="menu-toggle" id="menuToggle">菜单</button></div></header>
-  <section class="container" style="padding:48px 0;">
+  <header class="dji-nav">
+    <div class="container dji-nav-inner">
+      <a class="dji-brand" href="index.html">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 4C12 9 11 14 14 21C17 14 16 9 14 4Z" fill="#C7000B"/><path d="M6 8C8.5 12 10.5 16 13 21C9 17 5.5 13 6 8Z" fill="#C7000B" opacity=".88"/><path d="M22 8C19.5 12 17.5 16 15 21C19 17 22.5 13 22 8Z" fill="#C7000B" opacity=".88"/><path d="M3 15C6.5 17 9.5 19 12.5 22C8 21 4.5 19 3 15Z" fill="#C7000B" opacity=".72"/><path d="M25 15C21.5 17 18.5 19 15.5 22C20 21 23.5 19 25 15Z" fill="#C7000B" opacity=".72"/></svg>
+        <span>HUAWEI</span>
+      </a>
+      <nav class="dji-links" id="navLinks">
+        <a href="index.html">旗舰展厅</a>
+        <a href="models.html">全部机型</a>
+        <a href="brand.html">鸿蒙 AI 物料</a>
+        <a href="booking.html" class="dji-store-pill">体验中心</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle">菜单</button>
+    </div>
+  </header>
+  <section class="container" style="padding:52px 0;">
     <h1 class="dji-sec-title" style="text-align:left;margin-bottom:24px;">华为智能生活馆真机预约</h1>
     <div class="dji-store-split" style="padding:0;">
-      <form id="bookingForm" class="dji-option-card" style="display:grid;gap:14px;padding:24px;">
-        <div><label style="font-size:13px;color:var(--ink-2);display:block;margin-bottom:4px;">意向机型</label><select class="dji-input" id="modelSelect"></select></div>
-        <div><label style="font-size:13px;color:var(--ink-2);display:block;margin-bottom:4px;">所在城市</label><select class="dji-input" id="citySelect"><option>北京</option><option>上海</option><option>深圳</option><option>郑州</option><option>杭州</option><option>成都</option></select></div>
-        <div><label style="font-size:13px;color:var(--ink-2);display:block;margin-bottom:4px;">体验门店</label><select class="dji-input" id="storeSelect"><option>华为旗舰店 · 万象城</option><option>华为智能生活馆 · 城市中心店</option><option>华为授权体验店 Plus</option></select></div>
-        <div><label style="font-size:13px;color:var(--ink-2);display:block;margin-bottom:4px;">预约日期</label><input class="dji-input" type="date" id="visitDate" required></div>
-        <div><label style="font-size:13px;color:var(--ink-2);display:block;margin-bottom:4px;">您的姓名</label><input class="dji-input" type="text" id="userName" placeholder="例如：陈先生" required></div>
-        <div><label style="font-size:13px;color:var(--ink-2);display:block;margin-bottom:4px;">手机号（11位）</label><input class="dji-input" type="tel" id="userPhone" placeholder="13800138000" required></div>
-        <button class="dji-btn-buy" type="submit" style="width:100%;">立即提交预约</button>
+      <form id="bookingForm" class="dji-option-card" style="display:grid;gap:14px;padding:28px;cursor:default;">
+        <div><label style="font-size:13px;color:var(--ink-2);display:block;margin-bottom:5px;">意向体验机型</label><select class="dji-input" id="modelSelect"></select></div>
+        <div><label style="font-size:13px;color:var(--ink-2);display:block;margin-bottom:5px;">所在城市</label><select class="dji-input" id="citySelect"><option>北京</option><option>上海</option><option>深圳</option><option>郑州</option><option>杭州</option><option>成都</option></select></div>
+        <div><label style="font-size:13px;color:var(--ink-2);display:block;margin-bottom:5px;">华为体验门店</label><select class="dji-input" id="storeSelect"><option>华为旗舰店 · 万象城</option><option>华为智能生活馆 · 城市中心店</option><option>华为授权体验店 Plus</option></select></div>
+        <div><label style="font-size:13px;color:var(--ink-2);display:block;margin-bottom:5px;">预约到店日期</label><input class="dji-input" type="date" id="visitDate" required></div>
+        <div><label style="font-size:13px;color:var(--ink-2);display:block;margin-bottom:5px;">您的姓名</label><input class="dji-input" type="text" id="userName" placeholder="例如：陈先生" required></div>
+        <div><label style="font-size:13px;color:var(--ink-2);display:block;margin-bottom:5px;">手机号（11位）</label><input class="dji-input" type="tel" id="userPhone" placeholder="13800138000" required></div>
+        <button class="dji-btn-buy" type="submit" style="width:100%;margin-top:4px;">立即提交预约</button>
       </form>
       <div>
         <h2 style="font-size:20px;font-weight:600;margin-bottom:14px;">我的预约记录</h2>
@@ -25,8 +39,8 @@
       </div>
     </div>
   </section>
-  <div class="dji-modal-backdrop" id="bookingModal"><div class="dji-modal-card"><h3 style="font-size:20px;margin-bottom:10px;">预约已提交</h3><div id="modalBody" style="margin-bottom:18px;"></div><button class="dji-btn-buy" id="closeModal" style="width:100%;">确定</button></div></div>
-  <footer class="dji-footer"><div class="container"><div class="dji-footer-inner"><div>华为手机 HUAWEI · DJI DESIGN.md</div><div><a href="index.html" style="color:#fff;">返回首页</a></div></div></div></footer>
+  <div class="dji-modal-backdrop" id="bookingModal"><div class="dji-modal-card"><div class="dji-tier">CONFIRMED</div><h3 style="font-size:22px;margin-bottom:12px;">预约已提交</h3><div id="modalBody" style="margin-bottom:20px;"></div><button class="dji-btn-buy" id="closeModal" style="width:100%;">确定</button></div></div>
+  <footer class="dji-footer"><div class="container"><div class="dji-footer-inner"><div>华为手机 HUAWEI · 旗舰展厅</div><div><a href="index.html" style="color:#fff;">返回首页</a></div></div></div></footer>
   <script src="../data/phones-fallback.js"></script><script src="js/app.js"></script>
 </body>
 </html>

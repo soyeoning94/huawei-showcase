@@ -98,7 +98,32 @@ function playAuto(video) {
   video.readyState >= 2 ? go() : (video.addEventListener("canplay", go, { once: true }), go());
 }
 
-const TIER_MAP = { mate70: "FLAGSHIP · 全能旗舰", pura70: "ULTRA · 移动影像巅峰", nova13: "YOUTHFUL · 潮流人像", matext: "ULTIMATE DESIGN · 三折叠" };
+const TIER_MAP = {
+  mate70: "FLAGSHIP · 全能商务旗舰",
+  pura70: "ULTRA · 移动影像巅峰",
+  nova13: "YOUTHFUL · 潮流人像",
+  matext: "ULTIMATE DESIGN · 三折叠",
+};
+
+// 精准无截断的 DJI 40px 巨数字对比数据
+const COMPARE_METRICS = {
+  mate70: {
+    imaging: [["6.9", "英寸", "等深四曲 LTPO 临境屏"], ["150万", "通道", "红枫原色多光谱影像"], ["6,499", "元起", "官方参考起售价"]],
+    power: [["5500", "mAh", "高密度长续航电池"], ["100", "W", "华为有线 + 80W 无线快充"], ["双星", "通信", "北斗消息 + 卫星寻呼"]],
+  },
+  pura70: {
+    imaging: [["6.8", "英寸", "高刷临境四曲屏"], ["1", "英寸", "超聚光旋动伸缩主摄"], ["9,999", "元起", "官方参考起售价"]],
+    power: [["5200", "mAh", "均衡轻薄大电池"], ["100", "W", "有线 + 80W 无线超级快充"], ["双星", "发图", "天通通话 + 北斗图片消息"]],
+  },
+  nova13: {
+    imaging: [["6.76", "英寸", "120Hz 动态臻彩屏"], ["60", "MP", "前置超广角追焦双摄"], ["3,699", "元起", "官方参考起售价"]],
+    power: [["5000", "mAh", "轻薄机身长效续航"], ["100", "W", "Turbo 快充 9 分钟充至 50%"], ["北斗", "发图", "全系标配双向卫星图片"]],
+  },
+  matext: {
+    imaging: [["10.2", "英寸", "单/双/三屏超形态折叠"], ["10", "档", "物理可变光圈 XMAGE"], ["19,999", "元起", "官方参考起售价"]],
+    power: [["5600", "mAh", "超薄硅负极电池 · 最薄 3.6mm"], ["66", "W", "有线 + 50W 无线双快充"], ["天通", "通话", "灵犀通信 + 卫星通话"]],
+  },
+};
 
 document.addEventListener("DOMContentLoaded", async () => {
   initMenu();
@@ -106,28 +131,33 @@ document.addEventListener("DOMContentLoaded", async () => {
   const page = document.body.dataset.page;
 
   if (page === "home") {
-    // Interactive DJI Hero Carousel across 4 models
     const dots = document.getElementById("heroCarouselDots");
-    const setSlide = (p) => {
-      document.getElementById("heroBg").src = ASSET_BASE + p.image;
-      document.getElementById("heroTier").textContent = TIER_MAP[p.id] || p.series;
-      document.getElementById("heroTitle").textContent = p.name;
-      document.getElementById("heroSub").textContent = p.tagline;
-      document.getElementById("heroLearn").href = `detail.html?id=${p.id}`;
-      document.getElementById("heroBook").href = `booking.html?model=${p.id}`;
-      dots.querySelectorAll(".dji-slide-tab").forEach((b) => b.classList.toggle("active", b.dataset.id === p.id));
+    const heroSlides = [
+      { id: "mate70", short: "Mate 70 Pro", img: "assets/images/hero_huawei.png", tier: TIER_MAP.mate70, title: "HUAWEI Mate 70 Pro", sub: "红枫原色影像与原生鸿蒙全面进化，高亮钛玄武架构全能商务旗舰。" },
+      { id: "pura70", short: "Pura 70 Ultra", img: "assets/images/phone_pura70.png", tier: TIER_MAP.pura70, title: "HUAWEI Pura 70 Ultra", sub: "一英寸超聚光伸缩主摄，300km/h 风驰闪拍与 35 倍超级微距。" },
+      { id: "matext", short: "Mate XT 非凡大师", img: "assets/images/phone_matext.png", tier: TIER_MAP.matext, title: "HUAWEI Mate XT 非凡大师", sub: "全球首款商用三折叠屏，10.2 英寸巨幕展开最薄仅 3.6 毫米。" },
+      { id: "nova13", short: "nova 13 Pro", img: "assets/images/phone_nova13.png", tier: TIER_MAP.nova13, title: "HUAWEI nova 13 Pro", sub: "前后多焦段达芬奇人像与 AI 最佳表情，标配双向北斗图片消息。" },
+    ];
+    const setSlide = (s) => {
+      document.getElementById("heroBg").src = ASSET_BASE + s.img;
+      document.getElementById("heroTier").textContent = s.tier;
+      document.getElementById("heroTitle").textContent = s.title;
+      document.getElementById("heroSub").textContent = s.sub;
+      document.getElementById("heroLearn").href = `detail.html?id=${s.id}`;
+      document.getElementById("heroBook").href = `booking.html?model=${s.id}`;
+      dots.querySelectorAll(".dji-slide-tab").forEach((b) => b.classList.toggle("active", b.dataset.id === s.id));
     };
-    dots.innerHTML = data.phones
-      .map((p, i) => `<button class="dji-slide-tab ${i === 0 ? "active" : ""}" data-id="${p.id}">${p.name.replace("HUAWEI ", "")}</button>`)
+    dots.innerHTML = heroSlides
+      .map((s, i) => `<button class="dji-slide-tab ${i === 0 ? "active" : ""}" data-id="${s.id}"><span class="dji-slide-num">0${i + 1}</span>${s.short}</button>`)
       .join("");
     dots.onclick = (e) => {
       const b = e.target.closest(".dji-slide-tab");
-      const target = b && data.phones.find((x) => x.id === b.dataset.id);
+      const target = b && heroSlides.find((x) => x.id === b.dataset.id);
       if (target) setSlide(target);
     };
-    setSlide(data.phones[0]);
+    setSlide(heroSlides[0]);
 
-    // DJI 0px square-cornered two-up product showroom tiles
+    // 0px square-cornered showroom tiles
     document.getElementById("djiTiles").innerHTML = data.phones
       .map((p) => `
         <article class="dji-tile">
@@ -144,29 +174,31 @@ document.addEventListener("DOMContentLoaded", async () => {
         </article>`)
       .join("");
 
-    // DJI 4-Column Giant-Number Comparison Matrix
+    // 4-Column Giant-Number Comparison (zero truncation!)
     const compCols = document.getElementById("djiCompareCols");
     const compTabs = document.getElementById("compTabs");
     const drawCompare = (mode) => {
       compTabs.querySelectorAll(".dji-comp-tab").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
       compCols.innerHTML = data.phones.map((p) => {
-        const blocks = mode === "power"
-          ? [[p.battery.split("·")[0].trim(), "高密度电池容量"], [p.battery.split("·")[1]?.trim() || "100W", "有线超级快充"], [p.satellite.split("+")[0].trim(), "卫星通信能力"]]
-          : [[p.screen.split(" ")[0], p.screen], [p.camera.slice(0, 8), p.camera], [p.priceText, "官方参考起售价"]];
+        const blocks = COMPARE_METRICS[p.id][mode];
         return `
           <div class="dji-comp-col">
             <img src="${ASSET_BASE + p.image}" alt="${p.name}" loading="lazy">
             <div class="dji-comp-name">${p.name.replace("HUAWEI ", "")}</div>
-            <div class="dji-comp-price">${p.series}</div>
-            ${blocks.map(([big, cap]) => `<div class="dji-spec-block"><div class="dji-spec-big">${big}</div><div class="dji-spec-cap">${cap}</div></div>`).join("")}
-            <div style="margin-top:16px;"><a class="dji-primary-btn" href="detail.html?id=${p.id}">查看详情</a></div>
+            <div class="dji-comp-series">${p.series} · ${p.formFactor}</div>
+            ${blocks.map(([val, unit, cap]) => `
+              <div class="dji-spec-block">
+                <div class="dji-spec-big">${val}<span class="dji-spec-unit">${unit}</span></div>
+                <div class="dji-spec-cap">${cap}</div>
+              </div>`).join("")}
+            <div class="dji-comp-cta"><a class="dji-primary-btn" href="detail.html?id=${p.id}">查看完整参数</a></div>
           </div>`;
       }).join("");
     };
     compTabs.onclick = (e) => { const b = e.target.closest(".dji-comp-tab"); if (b) drawCompare(b.dataset.mode); };
     drawCompare("imaging");
 
-    // DJI Media Theater
+    // Media Theater
     const tabs = document.getElementById("videoTabs");
     const player = document.getElementById("mainVideo");
     enhanceCinemaPlayer(document.getElementById("homeVideoPlayer"), player);
@@ -203,7 +235,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             <div class="dji-tile-links"><a href="detail.html?id=${p.id}">了解更多 &rsaquo;</a><a href="booking.html?model=${p.id}">预约品鉴 &rsaquo;</a></div>
           </div>
           <div class="dji-tile-img"><img src="${ASSET_BASE + p.image}" alt="${p.name}"></div>
-        </article>`).join("") : `<p style="padding:36px;text-align:center;color:var(--ink-2);">未找到匹配机型</p>`;
+        </article>`).join("") : `<p style="padding:36px;text-align:center;color:var(--ink-2);grid-column:1/-1;">未找到匹配机型</p>`;
     };
     document.getElementById("formFilters").onclick = (e) => {
       const b = e.target.closest(".dji-comp-tab"); if (!b) return;
@@ -216,43 +248,97 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (page === "detail") {
     const id = new URLSearchParams(location.search).get("id") || "mate70";
     const p = data.phones.find((x) => x.id === id) || data.phones[0];
-    document.title = `${p.name} — DJI 展厅风格版`;
+    const proPrice = (p.price + 1000).toLocaleString("zh-CN") + " 元";
+    const basePrice = p.price.toLocaleString("zh-CN") + " 元";
+    document.title = `${p.name} — 华为手机 DJI 展厅版`;
     document.getElementById("detailRoot").innerHTML = `
       <div class="container">
         <div class="dji-store-split">
           <div>
-            <div style="background:var(--fog);margin-bottom:20px;"><img src="${ASSET_BASE + p.image}" alt="${p.name}" style="width:100%;"></div>
-            <div class="video-frame-wrap cinema-player" id="detailPlayer"><video id="detailVideo" playsinline preload="metadata" poster="${ASSET_BASE + p.image}" src="${ASSET_BASE + p.officialVideo}"></video></div>
-            <div style="display:flex;gap:10px;margin-top:12px;">
-              <button class="dji-primary-btn" id="btnOff">播放官方短片</button>
-              <button class="dji-ghost-btn" style="color:var(--ink);border-color:var(--ink);" id="btnAi">播放 AI 概念片</button>
+            <div class="dji-gallery-stage" id="mediaStage">
+              <img id="stagePhoto" src="${ASSET_BASE + p.image}" alt="${p.name}">
+              <div class="video-frame-wrap cinema-player" id="detailPlayer" style="display:none;">
+                <video id="detailVideo" playsinline preload="metadata" poster="${ASSET_BASE + p.image}" src="${ASSET_BASE + p.officialVideo}"></video>
+              </div>
+            </div>
+            <div class="dji-stage-switcher" id="stageSwitcher">
+              <button class="dji-stage-pill active" data-stage="photo">高清产品图</button>
+              <button class="dji-stage-pill" data-stage="official">官方产品短片</button>
+              <button class="dji-stage-pill" data-stage="ai">AI 概念宣传片</button>
+            </div>
+            <h2 style="font-size:20px;font-weight:600;margin-bottom:14px;">完整工程参数表</h2>
+            <div class="dji-specs-matrix">
+              ${Object.entries(p.specs).map(([k, v]) => `<div class="dji-spec-row"><span>${k}</span><strong>${v}</strong></div>`).join("")}
             </div>
           </div>
-          <div>
+
+          <div class="dji-buy-col">
             <div class="dji-tier">${TIER_MAP[p.id]}</div>
-            <h1 style="font-size:34px;font-weight:600;letter-spacing:-0.03em;margin-bottom:8px;">${p.name}</h1>
-            <div style="font-size:22px;font-weight:600;color:var(--ink);margin-bottom:14px;">${p.priceText}</div>
-            <p style="font-size:14px;color:var(--ink-2);margin-bottom:20px;">${p.tagline}</p>
-            <div class="dji-option-card active">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <strong>标准旗舰版</strong><span style="background:var(--badge-orange);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;">主推配置</span>
+            <h1 style="font-size:32px;font-weight:600;letter-spacing:-0.03em;margin-bottom:8px;">${p.name}</h1>
+            <div id="livePrice" style="font-size:24px;font-weight:600;color:var(--ink);margin-bottom:12px;">¥ ${basePrice}</div>
+            <p style="font-size:14px;color:var(--ink-2);margin-bottom:22px;">${p.tagline}</p>
+
+            <div style="font-size:14px;font-weight:600;margin-bottom:10px;">选择存储版本</div>
+            <div id="skuOptions">
+              <div class="dji-option-card active" data-price="¥ ${basePrice}">
+                <span class="dji-corner-badge">主推版本</span>
+                <div style="font-size:16px;font-weight:600;margin-bottom:4px;">16GB + 512GB 旗舰标准版</div>
+                <div style="font-size:13px;color:var(--ink-2);">参考价 ¥ ${basePrice} ｜ 标配原装快充套装</div>
               </div>
-              <div style="font-size:13px;color:var(--ink-2);">${p.screen} ｜ ${p.camera} ｜ ${p.battery}</div>
+              <div class="dji-option-card" data-price="¥ ${proPrice}">
+                <div style="font-size:16px;font-weight:600;margin-bottom:4px;">16GB + 1TB 臻享典藏版</div>
+                <div style="font-size:13px;color:var(--ink-2);">参考价 ¥ ${proPrice} ｜ 适合海量 RAW 影像与视频创作</div>
+              </div>
             </div>
-            <div style="background:var(--panel);border-radius:8px;padding:16px;margin-bottom:20px;font-size:13px;color:var(--ink-2);">
+
+            <div style="background:var(--panel);border-radius:8px;padding:18px;margin:18px 0 24px;font-size:13px;color:var(--graphite);line-height:1.7;">
               ${p.highlights.map((h) => `<div style="margin-bottom:6px;">• ${h}</div>`).join("")}
             </div>
             <div style="display:flex;gap:12px;flex-wrap:wrap;">
-              <a class="dji-btn-buy" href="booking.html?model=${p.id}">立即预约品鉴</a>
-              <a class="dji-btn-tint" href="models.html">返回全部机型</a>
+              <a class="dji-btn-buy" style="flex:1;" href="booking.html?model=${p.id}">预约到店品鉴</a>
+              <a class="dji-btn-tint" href="models.html">全部机型</a>
             </div>
           </div>
         </div>
+      </div>
+      <div class="dji-purchase-bar">
+        <div class="container dji-purchase-inner">
+          <div><strong style="font-size:16px;">${p.name}</strong><span style="color:var(--ink-2);font-size:13px;margin-left:12px;">${p.screen} · ${p.battery}</span></div>
+          <div style="display:flex;align-items:center;gap:18px;">
+            <strong id="barPrice" style="font-size:20px;">¥ ${basePrice}</strong>
+            <a class="dji-btn-buy" style="height:40px;padding:0 24px;font-size:14px;" href="booking.html?model=${p.id}">立即预约</a>
+          </div>
+        </div>
       </div>`;
-    const v = document.getElementById("detailVideo");
-    enhanceCinemaPlayer(document.getElementById("detailPlayer"), v);
-    document.getElementById("btnOff").onclick = () => { v.src = ASSET_BASE + p.officialVideo; v.load(); playAuto(v); };
-    document.getElementById("btnAi").onclick = () => { v.src = ASSET_BASE + p.aiVideo; v.load(); playAuto(v); };
+
+    const photoEl = document.getElementById("stagePhoto");
+    const playerWrap = document.getElementById("detailPlayer");
+    const videoEl = document.getElementById("detailVideo");
+    enhanceCinemaPlayer(playerWrap, videoEl);
+
+    document.getElementById("stageSwitcher").onclick = (e) => {
+      const b = e.target.closest(".dji-stage-pill"); if (!b) return;
+      e.currentTarget.querySelectorAll(".dji-stage-pill").forEach((x) => x.classList.toggle("active", x === b));
+      const mode = b.dataset.stage;
+      if (mode === "photo") {
+        videoEl.pause();
+        playerWrap.style.display = "none";
+        photoEl.style.display = "block";
+      } else {
+        photoEl.style.display = "none";
+        playerWrap.style.display = "block";
+        videoEl.src = ASSET_BASE + (mode === "official" ? p.officialVideo : p.aiVideo);
+        videoEl.load();
+        playAuto(videoEl);
+      }
+    };
+
+    document.getElementById("skuOptions").onclick = (e) => {
+      const card = e.target.closest(".dji-option-card"); if (!card) return;
+      e.currentTarget.querySelectorAll(".dji-option-card").forEach((c) => c.classList.toggle("active", c === card));
+      document.getElementById("livePrice").textContent = card.dataset.price;
+      document.getElementById("barPrice").textContent = card.dataset.price;
+    };
   }
 
   if (page === "brand") {
@@ -268,7 +354,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     tabs.innerHTML = keys.map((k, i) => `<button class="dji-comp-tab ${i === 0 ? "active" : ""}" data-key="${k}">${data.socialCopy[k].platform}</button>`).join("");
     tabs.onclick = (e) => { const b = e.target.closest(".dji-comp-tab"); if (b) show(b.dataset.key); };
     document.getElementById("copyActionBtn").onclick = async () => {
-      try { await navigator.clipboard.writeText(document.getElementById("copyTitle").textContent + "\n\n" + document.getElementById("copyContent").textContent); } catch {}
+      try {
+        await navigator.clipboard.writeText(document.getElementById("copyTitle").textContent + "\n\n" + document.getElementById("copyContent").textContent);
+        const btn = document.getElementById("copyActionBtn");
+        btn.textContent = "已复制文案 ✓";
+        setTimeout(() => (btn.textContent = "复制当前文案"), 1800);
+      } catch {}
     };
     show(keys[0]);
   }
@@ -286,8 +377,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const draw = () => {
       const arr = get();
       document.getElementById("recordsList").innerHTML = arr.length
-        ? arr.map((r, i) => `<div class="dji-option-card"><div style="display:flex;justify-content:space-between;"><strong>${r.modelName}</strong><span style="color:var(--store-blue);font-size:13px;">${r.code}</span></div><div style="font-size:13px;color:var(--ink-2);margin:6px 0;">${r.city} · ${r.store} ｜ ${r.date}</div><button class="dji-btn-tint" style="height:30px;padding:0 14px;font-size:12px;" data-del="${i}">取消预约</button></div>`).join("")
-        : `<p style="color:var(--ink-2);font-size:14px;">暂无预约记录。</p>`;
+        ? arr.map((r, i) => `<div class="dji-option-card" style="cursor:default;"><div style="display:flex;justify-content:space-between;"><strong>${r.modelName}</strong><span style="color:var(--store-blue);font-size:13px;font-weight:600;">${r.code}</span></div><div style="font-size:13px;color:var(--ink-2);margin:6px 0 10px;">${r.city} · ${r.store} ｜ ${r.date}<br>预约人：${r.name}（${r.phone}）</div><button class="dji-btn-tint" style="height:32px;padding:0 16px;font-size:12px;" data-del="${i}">取消预约</button></div>`).join("")
+        : `<p style="color:var(--ink-2);font-size:14px;">暂无预约记录，提交左侧表单即可生成专属品鉴单号。</p>`;
     };
     document.getElementById("recordsList").onclick = (e) => {
       const b = e.target.closest("[data-del]"); if (!b) return;
@@ -301,8 +392,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       const code = "HW" + Math.floor(100000 + Math.random() * 900000);
       const arr = get(); arr.unshift({ code, modelName: chosen.name, city: document.getElementById("citySelect").value, store: document.getElementById("storeSelect").value, date: dIn.value, name, phone });
       localStorage.setItem(KEY, JSON.stringify(arr)); draw();
-      document.getElementById("modalBody").innerHTML = `<p>单号：<strong>${code}</strong></p><p>机型：${chosen.name}</p>`;
+      document.getElementById("modalBody").innerHTML = `<p style="margin-bottom:6px;">品鉴单号：<strong>${code}</strong></p><p style="margin-bottom:6px;">体验机型：${chosen.name}</p><p style="font-size:13px;color:var(--ink-2);">顾问将在 2 小时内联系 ${phone} 确认到店时间。</p>`;
       document.getElementById("bookingModal").classList.add("open");
+      e.target.reset(); dIn.value = tmr;
     };
     document.getElementById("closeModal").onclick = () => document.getElementById("bookingModal").classList.remove("open");
     draw();
