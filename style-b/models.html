@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全系对比 - 华为手机 Bento 轻科技版</title>
+  <link rel="icon" href="../assets/images/brand_ip_xiaoyi.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="models">
+  <header class="apple-nav">
+    <div class="container apple-nav-inner">
+      <a class="brand-b" href="index.html"><span style="width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block;"></span>HUAWEI 旗舰体验</a>
+      <nav class="nav-links-b" id="navLinks">
+        <a href="index.html">概览</a>
+        <a href="models.html" class="active">全系对比</a>
+        <a href="brand.html">鸿蒙与文案</a>
+        <a href="booking.html" class="nav-btn-b">预约体验</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle">菜单</button>
+    </div>
+  </header>
+
+  <section class="page-head-b">
+    <div class="container">
+      <h1 class="section-title-b">全系机型筛选与横向对比</h1>
+      <p class="section-sub-b" style="margin-bottom:0;">按形态、价位段或关键词即时过滤四款主力旗舰。</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px;">
+    <div class="container">
+      <div class="filter-box-b">
+        <div class="segmented" id="formFilters">
+          <button class="seg-btn active" data-val="全部">全部形态</button>
+          <button class="seg-btn" data-val="直板旗舰">直板旗舰</button>
+          <button class="seg-btn" data-val="折叠屏">折叠屏</button>
+          <button class="seg-btn" data-val="潮流人像">潮流人像</button>
+        </div>
+        <div class="segmented" id="tierFilters">
+          <button class="seg-btn active" data-val="全部">全价位</button>
+          <button class="seg-btn" data-val="5000元以下">5000元以下</button>
+          <button class="seg-btn" data-val="5000-10000元">5000-10000元</button>
+          <button class="seg-btn" data-val="万元以上">万元以上</button>
+        </div>
+        <input class="search-b" id="searchInput" type="search" placeholder="搜索机型或卖点...">
+      </div>
+
+      <div class="lineup-grid" id="modelsGrid" style="margin-bottom:44px;"></div>
+
+      <h2 style="font-size:22px;font-weight:600;margin-bottom:14px;">完整规格对比表</h2>
+      <div class="table-box-b">
+        <table>
+          <thead><tr><th>机型</th><th>起售价</th><th>形态</th><th>屏幕</th><th>核心影像</th><th>续航快充</th></tr></thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-b"><div class="container footer-b-inner"><div><strong>华为手机 HUAWEI</strong></div><div><a class="link-blue" href="index.html">返回概览</a></div></div></footer>
+  <script src="../data/phones-fallback.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

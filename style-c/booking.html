@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>预约品鉴 // HUAWEI LAB</title>
+  <link rel="icon" href="../assets/images/brand_ip_xiaoyi.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="booking">
+  <header class="lab-nav">
+    <div class="container lab-nav-inner">
+      <a class="lab-brand" href="index.html"><span class="pulse-dot"></span>HUAWEI // LAB 2026</a>
+      <nav class="lab-links" id="navLinks">
+        <a href="index.html">01.总览</a>
+        <a href="models.html">02.机型库</a>
+        <a href="brand.html">03.AI物料</a>
+        <a href="booking.html" class="lab-cta active">04.预约品鉴</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle">MENU</button>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:44px;">
+    <div class="container">
+      <div class="lab-sec-head"><h2>旗舰店真机体验预约</h2><span class="lab-sec-code">APPOINTMENT_QUEUE</span></div>
+      <div class="booking-lab">
+        <div class="lab-panel">
+          <form id="bookingForm">
+            <div class="form-row"><label>UNIT_MODEL</label><select class="form-control" id="modelSelect"></select></div>
+            <div class="form-row"><label>CITY</label><select class="form-control" id="citySelect"><option>北京</option><option>上海</option><option>深圳</option><option>郑州</option><option>杭州</option><option>成都</option></select></div>
+            <div class="form-row"><label>FLAGSHIP_STORE</label><select class="form-control" id="storeSelect"><option>华为旗舰店 · 万象城</option><option>华为智能生活馆 · 城市中心店</option><option>华为授权体验店 Plus</option></select></div>
+            <div class="form-row"><label>DATE</label><input class="form-control" type="date" id="visitDate" required></div>
+            <div class="form-row"><label>VISITOR_NAME</label><input class="form-control" type="text" id="userName" placeholder="例如：陈先生" required></div>
+            <div class="form-row"><label>MOBILE_11</label><input class="form-control" type="tel" id="userPhone" placeholder="11位手机号" required></div>
+            <button class="btn-lab btn-lab-orange" type="submit" style="width:100%;">SUBMIT_RESERVATION</button>
+          </form>
+        </div>
+        <div class="lab-panel">
+          <div class="sys-tag">LOCAL_STORAGE_LOG</div>
+          <h3 style="font-size:18px;margin-bottom:14px;">我的预约记录</h3>
+          <div id="recordsList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-card">
+      <div class="sys-tag">RESERVATION_CONFIRMED</div>
+      <h3 style="font-size:20px;margin-bottom:12px;">预约登记成功</h3>
+      <div id="modalBody" style="margin-bottom:20px;"></div>
+      <button class="btn-lab btn-lab-orange" id="closeModal" style="width:100%;">CLOSE</button>
+    </div>
+  </div>
+
+  <footer class="lab-footer"><div class="container lab-footer-inner"><div>HUAWEI // LAB 2026</div><div><a href="index.html">RETURN_HOME</a></div></div></footer>
+  <script src="../data/phones-fallback.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

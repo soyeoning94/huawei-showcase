@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华为手机网站 · 四套 UI 风格对比选款台</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif; background: #0C0D10; color: #F4F5F7; padding: 48px 20px; line-height: 1.6; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    h1 { font-size: clamp(26px, 3.6vw, 40px); font-weight: 400; margin-bottom: 10px; }
+    p.lead { color: #9AA0AC; margin-bottom: 36px; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .card { border: 1px solid rgba(255,255,255,0.12); background: #14161B; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; transition: border-color .2s, transform .2s; text-decoration: none; color: inherit; }
+    .card:hover { border-color: #FFFFFF; transform: translateY(-3px); }
+    .tag { font-size: 12px; letter-spacing: 0.1em; opacity: 0.85; margin-bottom: 6px; display: block; }
+    .card h2 { font-size: 22px; font-weight: 500; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: #A6ACB8; }
+    .swatches { display: flex; gap: 8px; margin-top: 10px; }
+    .sw { width: 22px; height: 22px; border: 1px solid rgba(255,255,255,0.25); }
+    .go { font-size: 13px; font-weight: 600; color: #FFFFFF; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>华为手机网站 · 四套风格对比选款台</h1>
+    <p class="lead">四套方案共用同一份 <code>phones.json</code> 数据、6 张 AI 商业图与 4 段视频，但版式结构、色彩体系与交互方式完全不同。点进卡片即可完整体验 5 个页面，选定后告诉我编号即可同步重编 PPT / Word。</p>
+    <div class="grid">
+      <a class="card" href="style-a/index.html">
+        <div>
+          <span class="tag" style="color:#E36B6E;">STYLE A · 推荐 · 全明亮杂志感</span>
+          <h2>风格 A：东方高定杂志 · 留白画报风</h2>
+          <p>宣纸米白底色 + 宋体衬线大标题 + 哑光朱砂印章红。双栏画报首屏、交替长廊产品陈列、左侧片单影院放映室，彻底摆脱深黑模板。</p>
+          <div class="swatches"><span class="sw" style="background:#F4F1EA"></span><span class="sw" style="background:#171614"></span><span class="sw" style="background:#B8292F"></span></div>
+        </div>
+        <div class="go">打开风格 A 完整预览 →</div>
+      </a>
+      <a class="card" href="style-b/index.html">
+        <div>
+          <span class="tag" style="color:#5B9BFF;">STYLE B · 推荐 · 现代科技轻盈</span>
+          <h2>风格 B：Apple Bento 精密轻科技风</h2>
+          <p>浅钛银白 + 纯白圆角模块 + 鸿蒙科技蓝。居中独立产品舞台、12 栏不对称 Apple Keynote Bento 网格、分段滑块影院与四机型并排选机陈列。</p>
+          <div class="swatches"><span class="sw" style="background:#F5F5F7"></span><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#0A59F7"></span></div>
+        </div>
+        <div class="go">打开风格 B 完整预览 →</div>
+      </a>
+      <a class="card" href="style-c/index.html">
+        <div>
+          <span class="tag" style="color:#FF7342;">STYLE C · 推荐 · 计算机极客拉满</span>
+          <h2>风格 C：黑曜硬件实验室 · 精密仪器风</h2>
+          <p>极暗点阵实验室黑 + 激光琥珀橙 + 等宽遥测数据。首屏支持实时点击切换 4 款旗舰真机预览与参数遥测、通道式影院控制台与无间隙硬件网格。</p>
+          <div class="swatches"><span class="sw" style="background:#07080A"></span><span class="sw" style="background:#161922"></span><span class="sw" style="background:#FF5A1F"></span></div>
+        </div>
+        <div class="go">打开风格 C 完整预览 →</div>
+      </a>
+      <a class="card" href="index.html">
+        <div>
+          <span class="tag" style="color:#C8A26A;">ORIGINAL · 原版保留</span>
+          <h2>原版：极简车企/终端展厅风</h2>
+          <p>深色全屏悬浮 Hero + 浅色画廊内页 + 华为红微点缀的初版设计（保留用于横向对比）。</p>
+          <div class="swatches"><span class="sw" style="background:#0B0C0E"></span><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#C7000B"></span></div>
+        </div>
+        <div class="go">打开原版预览 →</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>华为手机 HUAWEI · 东方高定画报版</title>
+  <link rel="icon" href="../assets/images/brand_ip_xiaoyi.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand-wordmark" href="index.html"><span class="seal-dot"></span>华为终端 · HUAWEI</a>
+      <nav class="nav-center" id="navLinks">
+        <a href="index.html" class="active">卷首</a>
+        <a href="models.html">机型目录</a>
+        <a href="brand.html">美学与文案</a>
+        <a href="booking.html">门店品鉴</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn-editorial" href="booking.html">预约品鉴</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle">目录</button>
+    </div>
+  </header>
+
+  <section class="mag-hero">
+    <div class="container mag-hero-grid">
+      <div class="mag-hero-left">
+        <div>
+          <div class="issue-meta">ISSUE 2026 · 东方高定旗舰志</div>
+          <h1>极致科技<br>致敬非凡</h1>
+          <p class="mag-lead">以精密光学、三折叠结构力学与原生鸿蒙智慧，将冷峻工业造物雕琢为温润掌中艺术品。</p>
+          <div class="toc-list" id="tocList"></div>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a class="btn-editorial btn-editorial-fill" href="models.html">翻阅全系目录</a>
+          <a class="btn-editorial" href="#videoSection">进入影像放映室</a>
+        </div>
+      </div>
+      <figure class="mag-hero-visual">
+        <img src="../assets/images/hero_huawei.png" alt="华为旗舰手机高定画报主视觉">
+        <figcaption class="figure-caption">
+          <span>FIG. 01 — 曜金星环多摄工业雕塑</span>
+          <span>HUAWEI XMAGE × HARMONYOS</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="container mag-metrics" id="metricsGrid"></section>
+
+  <section class="section" id="videoSection">
+    <div class="container">
+      <div class="section-head-ed">
+        <h2>品牌影像放映室</h2>
+        <span>CINEMA REELS · 点击片目自动放映</span>
+      </div>
+      <div class="theater-split">
+        <div class="video-playlist" id="videoPlaylist"></div>
+        <div>
+          <div class="video-frame-wrap cinema-player" id="homeVideoPlayer">
+            <video id="mainVideo" playsinline preload="metadata" poster="../assets/images/video_poster.png"></video>
+          </div>
+          <div style="padding-top:16px;border-bottom:1px solid var(--rule);padding-bottom:16px;">
+            <h3 id="videoCapTitle" style="font-family:var(--font-serif);font-size:20px;margin-bottom:6px;"></h3>
+            <p id="videoCapDesc" style="font-size:14px;color:var(--ink-muted);"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:12px;">
+    <div class="container">
+      <div class="section-head-ed">
+        <h2>四大旗舰深度陈列</h2>
+        <span>EDITORIAL SHOWCASE</span>
+      </div>
+      <div id="editorialGallery"></div>
+    </div>
+  </section>
+
+  <section class="gallery-spread">
+    <div class="container gallery-grid">
+      <div style="background:var(--paper);border:1px solid var(--rule);padding:18px;">
+        <img src="../assets/images/brand_ip_xiaoyi.png" alt="小艺 3D 艺术展品">
+      </div>
+      <div>
+        <div class="issue-meta">EXHIBIT 05 · 智慧生命体</div>
+        <h2 style="font-family:var(--font-serif);font-size:34px;margin-bottom:16px;">「小艺」HarmonyOS 端云智能体</h2>
+        <p style="color:var(--ink-muted);margin-bottom:26px;max-width:540px;">
+          温润如墨玉的球体核心与流动红金星环光带，承载系统级语义理解、跨设备流转与 AI 影像修图，让每一次人机对话回归克制与优雅。
+        </p>
+        <a class="btn-editorial btn-editorial-fill" href="brand.html">品读三平台 AI 营销文案</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>华为终端 · HUAWEI</strong> ｜ 东方高定画报风格</div>
+      <div>数据驱动：data/phones.json</div>
+    </div>
+  </footer>
+
+  <script src="../data/phones-fallback.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

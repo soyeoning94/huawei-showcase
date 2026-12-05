@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>门店品鉴预约 - 华为手机东方高定版</title>
+  <link rel="icon" href="../assets/images/brand_ip_xiaoyi.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="booking">
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand-wordmark" href="index.html"><span class="seal-dot"></span>华为终端 · HUAWEI</a>
+      <nav class="nav-center" id="navLinks">
+        <a href="index.html">卷首</a>
+        <a href="models.html">机型目录</a>
+        <a href="brand.html">美学与文案</a>
+        <a href="booking.html" class="active">门店品鉴</a>
+      </nav>
+      <div class="nav-right"><a class="btn-editorial btn-editorial-fill" href="booking.html">预约品鉴</a></div>
+      <button class="menu-toggle" id="menuToggle">目录</button>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:52px;">
+    <div class="container">
+      <div class="section-head-ed">
+        <h2>线下旗舰店真机品鉴预约</h2>
+        <span>PRIVATE APPOINTMENT</span>
+      </div>
+      <div class="booking-grid">
+        <form id="bookingForm">
+          <div class="form-row"><label>品鉴机型</label><select class="form-control" id="modelSelect"></select></div>
+          <div class="form-row"><label>所在城市</label><select class="form-control" id="citySelect"><option>北京</option><option>上海</option><option>深圳</option><option>郑州</option><option>杭州</option><option>成都</option></select></div>
+          <div class="form-row"><label>旗舰门店</label><select class="form-control" id="storeSelect"><option>华为旗舰店 · 万象城</option><option>华为智能生活馆 · 城市中心店</option><option>华为授权体验店 Plus</option></select></div>
+          <div class="form-row"><label>预约日期</label><input class="form-control" type="date" id="visitDate" required></div>
+          <div class="form-row"><label>您的姓名</label><input class="form-control" type="text" id="userName" placeholder="例如：陈先生" required></div>
+          <div class="form-row"><label>联系手机</label><input class="form-control" type="tel" id="userPhone" placeholder="11位手机号" required></div>
+          <button class="btn-editorial btn-editorial-fill" type="submit" style="width:100%;">提交预约</button>
+        </form>
+        <div>
+          <h3 style="font-family:var(--font-serif);font-size:20px;margin-bottom:16px;">我的预约记录</h3>
+          <div id="recordsList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-card">
+      <div class="issue-meta">APPOINTMENT CONFIRMED</div>
+      <h3 style="font-family:var(--font-serif);font-size:24px;margin-bottom:14px;">预约已登记</h3>
+      <div id="modalBody" style="margin-bottom:20px;"></div>
+      <button class="btn-editorial btn-editorial-fill" id="closeModal" style="width:100%;">关闭</button>
+    </div>
+  </div>
+
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>华为终端 · HUAWEI</strong></div><div><a href="index.html">返回卷首</a></div></div></footer>
+  <script src="../data/phones-fallback.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
